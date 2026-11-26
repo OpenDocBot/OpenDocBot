@@ -36,6 +36,9 @@ OpenAI-compatible surface Microsoft recommends.
   `/models/chat/completions?api-version=...` are not used by this preset; the
   v1 base above is.
 - Reasoning and prompt caching work where the underlying model supports them.
+- **Response storage.** Advanced → **Response storage** controls OpenAI's
+  `store` parameter. The default is **Do not store** (`store: false`). See
+  [Configuration → Response storage](/docs/configuration#response-storage).
 - **Browser blocked (CORS).** If the taskpane cannot call the endpoint directly,
   enable **Proxy API requests through this server** (self-hosted / dev
   deployments) to route the request through the same-origin `/proxy/` endpoint.

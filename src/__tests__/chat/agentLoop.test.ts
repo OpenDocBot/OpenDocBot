@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { runAgentLoop, MAX_AGENT_ITERATIONS, extractToolError } from "../../chat/agentLoop";
+import { runAgentLoop, MAX_AGENT_ITERATIONS, extractToolError, buildWordSystemPrompt } from "../../chat/agentLoop";
 import { toolRegistry } from "../../tools/registry";
 import { clearDebugLogs, getDebugLogs } from "../../lib/debugLog";
 import { clearSuggestions, getSuggestion } from "../../chat/suggestionRegistry";
@@ -533,6 +533,15 @@ describe("runAgentLoop — onHistoryChange", () => {
     for (let i = 1; i < snapshots.length; i++) {
       expect(snapshots[i].slice(0, snapshots[i - 1].length)).toEqual(snapshots[i - 1]);
     }
+  });
+});
+
+describe("Word system prompt — structural edit discipline", () => {
+  it("tells the model to re-read in a fresh call after structural edits", () => {
+    const prompt = buildWordSystemPrompt([], MAX_AGENT_ITERATIONS);
+    expect(prompt).toContain(
+      "Paragraph counts and indices loaded in the same Word.run can be stale"
+    );
   });
 });
 

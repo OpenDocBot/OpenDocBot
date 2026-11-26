@@ -110,6 +110,22 @@ Available for OpenAI-compatible providers (not Gemini/Anthropic).
 Enable this only if your endpoint doesn't support `/responses` (for example,
 some Ollama setups or older gateways).
 
+#### Response storage
+
+Available for the **OpenAI** and **Microsoft Foundry** presets. It controls
+OpenAI's `store` parameter:
+
+- **Do not store (default):** sends `store: false`.
+- **Allow storage:** sends `store: true`.
+
+With **Allow storage**, OpenAI may retain the response for later retrieval and,
+on projects without Zero Data Retention, for at least 30 days. ZDR organizations
+always treat the value as `false`. Other presets hide this control and omit
+`store` from their requests.
+
+OpenDocBot does not retrieve stored responses or use response IDs; conversation
+history stays local either way.
+
 #### Reasoning Effort
 
 Controls how much the model thinks before answering. It's a free-form text
@@ -139,6 +155,11 @@ automatically, so no settings are needed.
 
 Available in **Advanced** on self-hosted / dev deployments (the build flag
 `VITE_PROXY_ENABLED` controls it; GitHub Pages builds ship without it).
+
+::: warning Hosted add-in
+The Microsoft Marketplace add-in is the hosted build and has no proxy, so this
+option is not available there. OpenCode requires a self-hosted deployment.
+:::
 
 When enabled, provider calls are rewritten to a same-origin
 `/proxy/<encoded-baseUrl>/<path>` endpoint instead of calling the provider

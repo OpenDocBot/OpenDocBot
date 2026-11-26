@@ -47,7 +47,7 @@ describe("SettingsPanel", () => {
     expect(link.href).toBe("https://opendocbot.com/docs/providers/openai");
     expect(link.target).toBe("_blank");
 
-    const preset = screen.getByRole("combobox") as HTMLSelectElement;
+    const preset = screen.getAllByRole("combobox")[0] as HTMLSelectElement;
     await user.selectOptions(preset, "ollama");
 
     expect(link.href).toBe("https://opendocbot.com/docs/providers/ollama");
@@ -159,6 +159,64 @@ describe("SettingsPanel", () => {
     expect(useSettingsStore.getState().config.useLegacyChatCompletions).toBe(true);
   });
 
+  it("shows Response storage for OpenAI", async () => {
+    const user = userEvent.setup();
+    render(<SettingsPanel />);
+    await user.click(screen.getByText("Advanced"));
+    expect(screen.getByLabelText("Response storage")).toBeDefined();
+  });
+
+  it("shows Response storage for Foundry", async () => {
+    const user = userEvent.setup();
+    render(<SettingsPanel />);
+    const preset = screen.getAllByRole("combobox")[0] as HTMLSelectElement;
+    await user.selectOptions(preset, "foundry");
+    await user.click(screen.getByText("Advanced"));
+    expect(screen.getByLabelText("Response storage")).toBeDefined();
+  });
+
+  it("hides Response storage for unsupported presets", async () => {
+    useSettingsStore.setState({
+      config: {
+        ...useSettingsStore.getState().config,
+        presetId: "deepseek",
+        providerId: "openaicompat",
+        baseUrl: "https://api.deepseek.com",
+      },
+    });
+    const user = userEvent.setup();
+    render(<SettingsPanel />);
+    await user.click(screen.getByText("Advanced"));
+    expect(screen.queryByLabelText("Response storage")).toBeNull();
+  });
+
+  it("hides Response storage for non-OpenAI providers", async () => {
+    useSettingsStore.setState({
+      config: {
+        ...useSettingsStore.getState().config,
+        presetId: "gemini",
+        providerId: "gemini",
+      },
+    });
+    const user = userEvent.setup();
+    render(<SettingsPanel />);
+    await user.click(screen.getByText("Advanced"));
+    expect(screen.queryByLabelText("Response storage")).toBeNull();
+  });
+
+  it("commits Response storage to the store", async () => {
+    const user = userEvent.setup();
+    render(<SettingsPanel />);
+    await user.click(screen.getByText("Advanced"));
+
+    const select = screen.getByLabelText("Response storage") as HTMLSelectElement;
+    expect(select.value).toBe("no-store");
+    await user.selectOptions(select, "allow");
+    await user.click(screen.getByText("Apply"));
+
+    expect(useSettingsStore.getState().config.allowResponseStorage).toBe(true);
+  });
+
   it("shows the proxy checkbox in dev mode", async () => {
     const user = userEvent.setup();
     render(<SettingsPanel />);
@@ -189,7 +247,7 @@ describe("SettingsPanel", () => {
   it("shows Custom Headers only for the Custom preset", async () => {
     const user = userEvent.setup();
     render(<SettingsPanel />);
-    const preset = screen.getByRole("combobox") as HTMLSelectElement;
+    const preset = screen.getAllByRole("combobox")[0] as HTMLSelectElement;
     await user.selectOptions(preset, "custom");
     await user.click(screen.getByText("Advanced"));
     expect(screen.getByText("Custom Headers")).toBeDefined();
@@ -202,7 +260,7 @@ describe("SettingsPanel", () => {
     const user = userEvent.setup();
     render(<SettingsPanel />);
 
-    const preset = screen.getByRole("combobox") as HTMLSelectElement;
+    const preset = screen.getAllByRole("combobox")[0] as HTMLSelectElement;
     await user.selectOptions(preset, "anthropic");
     await user.click(screen.getByText("Apply"));
 
@@ -241,7 +299,7 @@ describe("SettingsPanel", () => {
     const user = userEvent.setup();
     render(<SettingsPanel />);
 
-    const preset = screen.getByRole("combobox") as HTMLSelectElement;
+    const preset = screen.getAllByRole("combobox")[0] as HTMLSelectElement;
     await user.selectOptions(preset, "ollama");
 
     const endpointInput = screen.getByPlaceholderText("https://api.openai.com/v1");
@@ -267,7 +325,7 @@ describe("SettingsPanel", () => {
     });
     render(<SettingsPanel />);
 
-    const preset = screen.getByRole("combobox") as HTMLSelectElement;
+    const preset = screen.getAllByRole("combobox")[0] as HTMLSelectElement;
     expect(preset.value).toBe("ollama");
     expect(screen.getByLabelText(/API Key/)).toBeDefined();
   });
@@ -275,7 +333,7 @@ describe("SettingsPanel", () => {
   it("shows the Microsoft Foundry endpoint placeholder and helper text", async () => {
     const user = userEvent.setup();
     render(<SettingsPanel />);
-    const preset = screen.getByRole("combobox") as HTMLSelectElement;
+    const preset = screen.getAllByRole("combobox")[0] as HTMLSelectElement;
     await user.selectOptions(preset, "foundry");
 
     expect(
@@ -287,7 +345,7 @@ describe("SettingsPanel", () => {
   it("normalizes a pasted Foundry completion URL to the /openai/v1 base", async () => {
     const user = userEvent.setup();
     render(<SettingsPanel />);
-    const preset = screen.getByRole("combobox") as HTMLSelectElement;
+    const preset = screen.getAllByRole("combobox")[0] as HTMLSelectElement;
     await user.selectOptions(preset, "foundry");
 
     const endpointInput = screen.getByPlaceholderText(
@@ -312,7 +370,7 @@ describe("SettingsPanel", () => {
   it("normalizes the legacy /models/chat/completions endpoint to the v1 base", async () => {
     const user = userEvent.setup();
     render(<SettingsPanel />);
-    const preset = screen.getByRole("combobox") as HTMLSelectElement;
+    const preset = screen.getAllByRole("combobox")[0] as HTMLSelectElement;
     await user.selectOptions(preset, "foundry");
 
     const endpointInput = screen.getByPlaceholderText(
@@ -327,7 +385,7 @@ describe("SettingsPanel", () => {
   it("shows a manual deployment-name input for Microsoft Foundry", async () => {
     const user = userEvent.setup();
     render(<SettingsPanel />);
-    const preset = screen.getByRole("combobox") as HTMLSelectElement;
+    const preset = screen.getAllByRole("combobox")[0] as HTMLSelectElement;
     await user.selectOptions(preset, "foundry");
 
     expect(screen.getByPlaceholderText("Deployment name, e.g. DeepSeek-V4-Flash")).toBeDefined();
@@ -436,7 +494,7 @@ describe("SettingsPanel", () => {
     await user.click(screen.getByText("Advanced"));
     expect(screen.queryByText("Inference region")).toBeNull();
 
-    const preset = screen.getByRole("combobox") as HTMLSelectElement;
+    const preset = screen.getAllByRole("combobox")[0] as HTMLSelectElement;
     await user.selectOptions(preset, "openrouter");
     expect(screen.getByText("Inference region")).toBeDefined();
   });
@@ -445,7 +503,7 @@ describe("SettingsPanel", () => {
     const user = userEvent.setup();
     render(<SettingsPanel />);
 
-    const preset = screen.getByRole("combobox") as HTMLSelectElement;
+    const preset = screen.getAllByRole("combobox")[0] as HTMLSelectElement;
     await user.selectOptions(preset, "openrouter");
 
     await user.click(screen.getByText("Advanced"));

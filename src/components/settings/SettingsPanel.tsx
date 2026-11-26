@@ -95,6 +95,7 @@ function useDraftConfig() {
     if (!forcedKeys.includes("enableCache")) store.setEnableCache(draft.enableCache);
     if (!forcedKeys.includes("recacheThreshold")) store.setRecacheThreshold(draft.recacheThreshold);
     if (!forcedKeys.includes("useLegacyChatCompletions")) store.setUseLegacyChatCompletions(draft.useLegacyChatCompletions);
+    if (!forcedKeys.includes("allowResponseStorage")) store.setAllowResponseStorage(draft.allowResponseStorage ?? false);
     if (!forcedKeys.includes("reasoningEffort")) store.setReasoningEffort(draft.reasoningEffort);
     if (!forcedKeys.includes("proxyRequests")) store.setProxyRequests(draft.proxyRequests);
     if (!forcedKeys.includes("anthropicCacheTtl")) store.setAnthropicCacheTtl(draft.anthropicCacheTtl);
@@ -345,6 +346,27 @@ export function SettingsPanel() {
               <p className="text-xs text-muted-foreground">
                 Uncheck to use the Responses API (<code>/responses</code>). Enable
                 only if your endpoint does not support Responses.
+              </p>
+            </div>
+          )}
+
+          {currentPreset?.supportsResponseStorage && (
+            <div className="space-y-1.5">
+              <Label htmlFor="responseStorage">Response storage</Label>
+              <Select
+                id="responseStorage"
+                value={draft.allowResponseStorage ? "allow" : "no-store"}
+                onValueChange={(value) =>
+                  update("allowResponseStorage", value === "allow")
+                }
+                options={[
+                  { value: "no-store", label: "Do not store (store:false)" },
+                  { value: "allow", label: "Allow storage (store:true)" },
+                ]}
+                disabled={isForced("allowResponseStorage")}
+              />
+              <p className="text-xs text-muted-foreground">
+                Controls OpenAI&apos;s <code>store</code> parameter.
               </p>
             </div>
           )}

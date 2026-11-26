@@ -209,6 +209,41 @@ describe("Responses — request wire format", () => {
     expect(body.max_output_tokens).toBe(512);
   });
 
+  it("sends store:false when configured", async () => {
+    const spy = mockChatOk({ id: "resp_1", output: [], status: "completed" });
+    await provider.chat(messages, [], { ...opts, store: false });
+    const body = readBody(spy.mock.calls[0][1]);
+    expect(body.store).toBe(false);
+  });
+
+  it("sends store:true when configured", async () => {
+    const spy = mockChatOk({ id: "resp_1", output: [], status: "completed" });
+    await provider.chat(messages, [], { ...opts, store: true });
+    const body = readBody(spy.mock.calls[0][1]);
+    expect(body.store).toBe(true);
+  });
+
+  it("omits store when not configured", async () => {
+    const spy = mockChatOk({ id: "resp_1", output: [], status: "completed" });
+    await provider.chat(messages, [], opts);
+    const body = readBody(spy.mock.calls[0][1]);
+    expect(body).not.toHaveProperty("store");
+  });
+
+  it("sends store in streamed responses", async () => {
+    const spy = mockStreamOk([
+      'data: {"type":"response.output_text.delta","delta":"hi"}',
+      'data: {"type":"response.completed","response":{"id":"resp_1","status":"completed"}}',
+      "data: [DONE]",
+    ]);
+    await provider.chatStream(messages, () => {}, () => {}, [], {
+      ...opts,
+      store: false,
+    });
+    const body = readBody(spy.mock.calls[0][1]);
+    expect(body.store).toBe(false);
+  });
+
   it("sends reasoning.effort when reasoningEffort is set", async () => {
     const spy = mockChatOk({ id: "resp_1", output: [], status: "completed" });
     await provider.chat(messages, [], { ...opts, reasoningEffort: "high" });

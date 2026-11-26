@@ -14,7 +14,8 @@ const executeOfficeJs: ToolDefinition = {
     "In PowerPoint it runs inside PowerPoint.run(async (context) => { ... }) and uses PowerPoint.js APIs. " +
     "Use context.document.body (Word), context.workbook (Excel), or context.presentation (PowerPoint), " +
     "getSelection()/getSelectedRange()/getActiveSlideOrNullObject(), etc. " +
-    "Must call await context.sync(). Return value is passed back as result. Use this for all formatting and structural operations.",
+    "Must call await context.sync(). Return value is passed back as result. Use this for all formatting and structural operations. " +
+    "After deleting or inserting paragraphs, re-read with read_doc_section or verify_doc in a new tool call: paragraph counts and indices loaded in the same Word.run can be stale.",
   parameters: {
     type: "object",
     properties: {

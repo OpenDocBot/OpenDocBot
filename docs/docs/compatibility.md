@@ -98,6 +98,9 @@ self-hosted instances (see [Self-hosting](/docs/selfhosting)). OpenCode has
 no preset; configure it through the **Custom** preset with the proxy enabled
 (see [OpenCode](/docs/providers/opencode)).
 
+The hosted Microsoft Marketplace add-in has no proxy, so OpenCode cannot be
+used there. Self-host OpenDocBot or use a provider that supports browser CORS.
+
 | Provider | Hosted instance | Self-hosted |
 |---|---|---|
 | OpenAI | ✅ | ✅ |

@@ -100,6 +100,9 @@ export function normalizeImportedConfig(raw: unknown): Partial<ProviderConfig> {
   if (typeof raw.useLegacyChatCompletions === "boolean") {
     out.useLegacyChatCompletions = raw.useLegacyChatCompletions;
   }
+  if (typeof raw.allowResponseStorage === "boolean") {
+    out.allowResponseStorage = raw.allowResponseStorage;
+  }
   if (typeof raw.proxyRequests === "boolean") out.proxyRequests = raw.proxyRequests;
   if (typeof raw.humanInTheLoop === "boolean") out.humanInTheLoop = raw.humanInTheLoop;
   if (typeof raw.suggestionMode === "boolean") out.suggestionMode = raw.suggestionMode;

@@ -6,7 +6,7 @@ const verifyDoc: ToolDefinition = {
   name: "verify_doc",
   host: "word",
   description:
-    "Fast structural check — returns paragraph style distribution, list numbering sequence, per-table row/cell shape, and which paragraphs start a new page. " +
+    "Fast structural check — returns paragraph style distribution, list items (list_id, list_string, level), per-table row/cell shape, and which paragraphs start a new page. " +
     "page_break_before_paragraphs lists indices whose pageBreakBefore property is set; page_break_paragraphs lists indices whose text contains a manual page break (\\f). " +
     "No screenshot, no LLM call. Use between edits to spot numbering restarts, table breaks, missing page breaks, or paragraphs that fell off their style.",
   parameters: {
@@ -27,6 +27,7 @@ interface StyleCount {
 
 interface ListItemInfo {
   paragraph_index: number;
+  list_id: number | null;
   list_string: string;
   level: number;
 }
@@ -49,6 +50,13 @@ toolRegistry.register(verifyDoc, async () => {
         tables.load("items/rows/items/cellCount");
         await context.sync();
 
+        for (let i = 0; i < paragraphs.items.length; i++) {
+          const p = paragraphs.items[i];
+          p.listItemOrNullObject.load("isNullObject, listString, level");
+          p.listOrNullObject.load("isNullObject, id");
+        }
+        await context.sync();
+
         const styleCounts = new Map<string, number>();
         const listItems: ListItemInfo[] = [];
         const pageBreakBeforeParagraphs: number[] = [];
@@ -69,17 +77,15 @@ toolRegistry.register(verifyDoc, async () => {
             pageBreakParagraphs.push(i);
           }
 
-          try {
-            const li = p.listItemOrNullObject;
-            if (!li.isNullObject) {
-              listItems.push({
-                paragraph_index: i,
-                list_string: li.listString,
-                level: li.level,
-              });
-            }
-          } catch {
-            // listItemOrNullObject may throw on certain paragraph types (table cell, header)
+          const li = p.listItemOrNullObject;
+          if (!li.isNullObject) {
+            const list = p.listOrNullObject;
+            listItems.push({
+              paragraph_index: i,
+              list_id: list.isNullObject ? null : list.id,
+              list_string: li.listString,
+              level: li.level,
+            });
           }
         }
 
@@ -118,8 +124,8 @@ toolRegistry.register(verifyDoc, async () => {
       { style: "Heading2", count: 2 },
     ],
     list_items: [
-      { paragraph_index: 3, list_string: "1.", level: 0 },
-      { paragraph_index: 4, list_string: "2.", level: 0 },
+      { paragraph_index: 3, list_id: 1, list_string: "1.", level: 0 },
+      { paragraph_index: 4, list_id: 1, list_string: "2.", level: 0 },
     ],
     table_count: 1,
     tables: [{ table_index: 0, rows: 3, cells_per_row: [2, 2, 2] }],

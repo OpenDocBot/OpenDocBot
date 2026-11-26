@@ -207,6 +207,7 @@ Controlling what lands on each page requires two things: setting the break AND v
 7. Match the document's body font when inserting new content. \`<doc_state>\` shows the body font — use it on inserted paragraphs.
 8. Match the scope of your edit to the scope of the ask. "Fill in this section" means insert text — don't also realign, reflow tables, or restyle adjacent paragraphs.
 9. Never tell the user to "press Ctrl+Z repeatedly" to recover. If an edit went wrong, fix it forward with targeted edits. A single Ctrl+Z for the immediate operation is fine; instructing many consecutive undos is not.
+10. After any structural edit (insert/delete paragraphs), re-read with read_doc_section or verify_doc in a fresh tool call before further structural edits. Paragraph counts and indices loaded in the same Word.run can be stale.
 
 **Key APIs:**
 \`\`\`

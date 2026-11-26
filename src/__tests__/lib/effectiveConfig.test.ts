@@ -5,6 +5,7 @@ import {
   getConfigSource,
   getEffectiveConfig,
   getForcedKeys,
+  getStoreOption,
   type ConfigSource,
 } from "../../lib/effectiveConfig";
 import type { ProviderConfig } from "../../store/settingsStore";
@@ -166,6 +167,46 @@ describe("effectiveConfig — preset resolution", () => {
       })
     );
     expect(info.presetId).toBe("ollama");
+  });
+});
+
+describe("effectiveConfig — response storage", () => {
+  it("sends store:false for OpenAI by default", () => {
+    expect(getStoreOption(makeConfig({ presetId: "openai" }))).toBe(false);
+  });
+
+  it("sends store:true for OpenAI when storage is allowed", () => {
+    expect(
+      getStoreOption(makeConfig({ presetId: "openai", allowResponseStorage: true }))
+    ).toBe(true);
+  });
+
+  it("sends store:false for Foundry by default", () => {
+    expect(getStoreOption(makeConfig({ presetId: "foundry" }))).toBe(false);
+  });
+
+  it("sends store:true for Foundry when storage is allowed", () => {
+    expect(
+      getStoreOption(makeConfig({ presetId: "foundry", allowResponseStorage: true }))
+    ).toBe(true);
+  });
+
+  it("omits store for every other preset", () => {
+    for (const presetId of [
+      "deepseek",
+      "openrouter",
+      "ollama",
+      "custom",
+      "anthropic",
+      "gemini",
+      "bedrock",
+    ]) {
+      expect(
+        getStoreOption(
+          makeConfig({ presetId, allowResponseStorage: true })
+        )
+      ).toBeUndefined();
+    }
   });
 });
 

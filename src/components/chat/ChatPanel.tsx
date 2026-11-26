@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useLayoutEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect, useCallback } from "react";
 import { useChatStore } from "../../store/chatStore";
 import type { ProviderConfig } from "../../store/settingsStore";
 import { useChat } from "../../chat/useChat";
@@ -8,11 +8,15 @@ import { debugLog, formatDebugLogs } from "../../lib/debugLog";
 import { getPresetInfo, getEffectiveConfigState, getConfigSourceState } from "../../lib/effectiveConfig";
 import { readManagedBootstrap } from "../../lib/managedConfig";
 import { APP_VERSION, BUILD_ID } from "../../lib/buildInfo";
+import { syncChatInputScroll } from "../../lib/chatInputScroll";
+import { isNearBottom, startSmoothFollow } from "../../lib/scroll";
+import type { QuestionAnswer } from "../../chat/types";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import TextareaAutosize from "react-textarea-autosize";
 import { Markdown } from "./Markdown";
 import QuestionCard from "./QuestionCard";
+import { QuestionAnswers } from "./QuestionAnswers";
 import ApprovalCard from "./ApprovalCard";
 import TodoPanel from "./TodoPanel";
 import { AttachmentQueue } from "./AttachmentQueue";
@@ -23,7 +27,7 @@ import { parseSkillInvocation } from "../../chat/skills/invoke";
 import { useAttachments } from "./useAttachments";
 import { useFileDrop } from "./useFileDrop";
 import { ATTACHMENT_ACCEPT } from "../../chat/attachments/config";
-import { Copy, Loader2, Paperclip, Square } from "lucide-react";
+import { ArrowDown, Copy, Loader2, Paperclip, Square } from "lucide-react";
 import logoUrl from "../../assets/logo.svg";
 
 const EMPTY_STATE_COPY: Record<ReturnType<typeof getHost>, { title: string; hint: string }> = {
@@ -48,7 +52,7 @@ function parseSlashQuery(value: string): string | null {
 }
 
 /** The chat input grows up to this many lines, then scrolls. */
-const MAX_INPUT_LINES = 3;
+const MAX_INPUT_LINES = 4;
 
 /** Impure timing helper kept out of the component body. */
 const now = () => performance.now();
@@ -151,6 +155,10 @@ export function ChatPanel() {
   const skills = useSkillsStore((s) => s.skills);
   const hostSkills = availableSkills(skills, getHost());
   const scrollRef = useRef<HTMLDivElement>(null);
+  const followRef = useRef<{ stop: () => void } | null>(null);
+  const stickToBottomRef = useRef(true);
+  const lastScrollTopRef = useRef(0);
+  const latestMessageIdRef = useRef<string | null>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const mirrorRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -162,6 +170,8 @@ export function ChatPanel() {
   const [answers, setAnswers] = useState<Record<number, string | null>>({});
   const [stopHover, setStopHover] = useState(false);
   const [highlightedSkill, setHighlightedSkill] = useState(0);
+  const [isAtBottom, setIsAtBottom] = useState(true);
+  const [lastSeenMessageId, setLastSeenMessageId] = useState<string | null>(null);
 
   // `/slug` autocomplete: shown while the input is exactly a slash command.
   const slashQuery = parseSlashQuery(input);
@@ -183,27 +193,81 @@ export function ChatPanel() {
     (a) => a.status === "extracting" || a.status === "ocr"
   );
 
-  useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages]);
+  const lastMessageId = messages[messages.length - 1]?.id ?? null;
+  const showJumpToLatest = messages.length > 0 && !isAtBottom;
+  const hasNewMessages =
+    lastMessageId !== null && lastMessageId !== lastSeenMessageId;
+
+  const stopAutoFollow = useCallback(() => {
+    followRef.current?.stop();
+    followRef.current = null;
+  }, []);
+
+  const startAutoFollow = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el || followRef.current) return;
+    stickToBottomRef.current = true;
+    followRef.current = startSmoothFollow(el, () => {
+      followRef.current = null;
+      setIsAtBottom(true);
+      setLastSeenMessageId(latestMessageIdRef.current);
+    });
+  }, []);
+
+  const handleViewportScroll = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const previous = lastScrollTopRef.current;
+    lastScrollTopRef.current = el.scrollTop;
+
+    if (followRef.current) {
+      if (el.scrollTop < previous) {
+        stopAutoFollow();
+        stickToBottomRef.current = false;
+        setIsAtBottom(false);
+      }
+      return;
+    }
+
+    const atBottom = isNearBottom(el);
+    stickToBottomRef.current = atBottom;
+    setIsAtBottom(atBottom);
+    if (atBottom) {
+      setLastSeenMessageId(messages[messages.length - 1]?.id ?? null);
+    }
+  }, [messages, stopAutoFollow]);
+
+  const jumpToLatest = useCallback(() => {
+    stickToBottomRef.current = true;
+    setLastSeenMessageId(messages[messages.length - 1]?.id ?? null);
+    setIsAtBottom(true);
+    startAutoFollow();
+  }, [messages, startAutoFollow]);
+
+  useLayoutEffect(() => {
+    latestMessageIdRef.current = messages[messages.length - 1]?.id ?? null;
+    if (messages.length === 0) {
+      stopAutoFollow();
+      return;
+    }
+    if (stickToBottomRef.current) {
+      startAutoFollow();
+    }
+  }, [messages, activeQuestions, startAutoFollow, stopAutoFollow]);
+
+  useEffect(() => () => stopAutoFollow(), [stopAutoFollow]);
 
   useEffect(() => {
     debugLog("info", `isLoading → ${isLoading}`);
   }, [isLoading]);
 
-  // Auto-grow the input up to MAX_INPUT_LINES, then scroll. Runs after every
-  // input change, including programmatic ones (e.g. `/slug` insertion).
+  // Keep the transparent highlight mirror aligned after the autosizer has
+  // adjusted the textarea height. Runs after every input change, including
+  // programmatic ones (e.g. `/slug` insertion).
   useLayoutEffect(() => {
     const el = inputRef.current;
     if (!el) return;
-    const styles = getComputedStyle(el);
-    const lineHeight = parseFloat(styles.lineHeight) || parseFloat(styles.fontSize) * 1.4;
-    const padding = parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
-    const maxHeight = lineHeight * MAX_INPUT_LINES + padding;
-
-    el.style.height = "auto";
-    el.style.height = `${Math.min(el.scrollHeight, maxHeight)}px`;
-    el.style.overflowY = el.scrollHeight > maxHeight ? "auto" : "hidden";
+    syncChatInputScroll(el, mirrorRef.current);
   }, [input]);
 
   async function handleCopy() {
@@ -231,7 +295,10 @@ export function ChatPanel() {
     }
   }
 
-  async function handleSend(options?: { textOverride?: string }) {
+  async function handleSend(options?: {
+    textOverride?: string;
+    questionAnswers?: QuestionAnswer[];
+  }) {
     const text = (options?.textOverride ?? input).trim();
     const ready = attachments.filter((a) => a.status === "ready");
     if ((!text && ready.length === 0) || isLoading) return;
@@ -240,6 +307,8 @@ export function ChatPanel() {
     setLoading(true);
     setActiveQuestions(null);
     setAnswers({});
+    stickToBottomRef.current = true;
+    setIsAtBottom(true);
     debugLog("info", `Send: "${text.slice(0, 80)}${text.length > 80 ? "..." : ""}"`);
 
     let docState = "";
@@ -256,7 +325,12 @@ export function ChatPanel() {
     }
 
     try {
-      await sendMessage(text, docState || undefined, ready.length > 0 ? ready : undefined);
+      await sendMessage(
+        text,
+        docState || undefined,
+        ready.length > 0 ? ready : undefined,
+        options?.questionAnswers
+      );
     } catch { /* errors surfaced via store */ } finally {
       debugLog("info", "handleSend: finally → setLoading(false)");
       setLoading(false);
@@ -268,7 +342,11 @@ export function ChatPanel() {
     const answered = Object.values(answers).filter(a => a).length;
     if (answered < activeQuestions.length) return;
     const lines = activeQuestions.map((aq, i) => `[${aq.header}] ${answers[i] || ""}`);
-    handleSend({ textOverride: lines.join("; ") });
+    const questionAnswers = activeQuestions.map((aq, i) => ({
+      header: String(aq.header ?? ""),
+      answer: answers[i] || "",
+    }));
+    handleSend({ textOverride: lines.join("; "), questionAnswers });
   }
 
   function toggleReasoning(id: string) {
@@ -330,7 +408,12 @@ export function ChatPanel() {
 
       <AttachmentQueue />
 
-      <ScrollArea className="flex-1 min-h-0">
+      <div className="relative flex-1 min-h-0">
+        <ScrollArea
+          className="h-full"
+          viewportRef={scrollRef}
+          onViewportScroll={handleViewportScroll}
+        >
         {messages.length > 0 && (
           <div className="flex justify-end p-2">
             <Button
@@ -372,6 +455,7 @@ export function ChatPanel() {
             const hasContent = !!msg.content;
             const hasToolCalls = "toolCalls" in msg && msg.toolCalls && msg.toolCalls.length > 0;
             const hasAttachments = !!msg.attachments && msg.attachments.length > 0;
+            const hasQuestionAnswers = !!msg.questionAnswers && msg.questionAnswers.length > 0;
             // One indicator covers both "waiting for the first token" and
             // "reasoning is streaming", so the thinking state never jumps from
             // the inline `_thinking` placeholder to a differently styled button.
@@ -409,16 +493,22 @@ export function ChatPanel() {
                     <div
                       className={`font-mono text-sm break-words ${
                         msg.role === "user"
-                          ? "whitespace-pre-wrap border-l-2 border-l-primary pl-2.5 py-0.5 text-foreground"
+                          ? `whitespace-pre-wrap text-foreground ${
+                              hasQuestionAnswers ? "" : "border-l-2 border-l-primary pl-2.5 py-0.5"
+                            }`
                           : "text-foreground"
                       }`}
                     >
                       {msg.role === "user" ? (
                         <>
-                          {hasContent && (
+                          {hasContent && !hasQuestionAnswers && (
                             <span className="text-primary select-none mr-1.5">❯</span>
                           )}
-                          {msg.content}
+                          {hasQuestionAnswers ? (
+                            <QuestionAnswers answers={msg.questionAnswers!} />
+                          ) : (
+                            msg.content
+                          )}
                           {hasAttachments && (
                             <div className="mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5">
                               {msg.attachments!.map((a) => (
@@ -460,16 +550,6 @@ export function ChatPanel() {
           })}
         </div>
 
-        {pendingApproval && (
-          <div className="px-3 pb-3">
-            <ApprovalCard
-              approval={pendingApproval}
-              onApprove={() => resolveApproval(true)}
-              onReject={() => resolveApproval(false)}
-            />
-          </div>
-        )}
-
         {activeQuestions && activeQuestions.length > 0 && (
           <div className="px-3 pb-3 space-y-3">
             {activeQuestions.map((q, qi) => (
@@ -504,7 +584,40 @@ export function ChatPanel() {
             })()}
           </div>
         )}
-      </ScrollArea>
+        </ScrollArea>
+
+        {showJumpToLatest && (
+          <button
+            type="button"
+            onClick={jumpToLatest}
+            aria-label={
+              hasNewMessages
+                ? "New messages. Scroll to latest"
+                : "Scroll to latest messages"
+            }
+            title={hasNewMessages ? "New messages" : "Scroll to latest"}
+            className="absolute bottom-2 right-3 z-20 flex h-8 w-8 items-center justify-center border border-primary/40 bg-card p-0 text-primary shadow-md transition-colors hover:border-primary/70 hover:bg-muted"
+          >
+            <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+            {hasNewMessages && (
+              <span
+                className="absolute right-1 top-1 h-1.5 w-1.5 bg-primary"
+                aria-hidden="true"
+              />
+            )}
+          </button>
+        )}
+      </div>
+
+      {pendingApproval && (
+        <div className="border-t bg-card px-3 py-3">
+          <ApprovalCard
+            approval={pendingApproval}
+            onApprove={() => resolveApproval(true)}
+            onReject={() => resolveApproval(false)}
+          />
+        </div>
+      )}
 
       <TodoPanel />
 
@@ -582,7 +695,7 @@ export function ChatPanel() {
                 <span className="text-foreground">{input}</span>
               )}
             </div>
-            <Textarea
+            <TextareaAutosize
               ref={inputRef}
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -590,9 +703,14 @@ export function ChatPanel() {
               onScroll={(e) => {
                 if (mirrorRef.current) mirrorRef.current.scrollTop = e.currentTarget.scrollTop;
               }}
+              onHeightChange={() => {
+                const el = inputRef.current;
+                if (el) syncChatInputScroll(el, mirrorRef.current);
+              }}
               placeholder="Type your request..."
-              rows={1}
-              className={`chat-input-scroll relative min-h-0 resize-none text-sm bg-transparent border-none focus-visible:ring-0 focus-visible:border-none px-0 text-transparent ${
+              minRows={1}
+              maxRows={MAX_INPUT_LINES}
+              className={`chat-input-scroll relative block w-full min-h-0 resize-none overflow-y-auto text-sm bg-transparent border-none focus-visible:ring-0 focus-visible:border-none px-0 py-2 font-mono text-transparent outline-none placeholder:text-muted-foreground ${
                 skillCommandActive ? "caret-primary" : "caret-foreground"
               }`}
             />

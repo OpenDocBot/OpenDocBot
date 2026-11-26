@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Attachment, ChatMessage } from "../chat/types";
+import type { Attachment, ChatMessage, QuestionAnswer } from "../chat/types";
 import { createUserMessage, createAssistantPlaceholder } from "../chat/types";
 import type { LLMMessage } from "../providers/types";
 import { attachmentFileCache } from "../chat/attachments/fileCache";
@@ -29,7 +29,11 @@ interface ChatStore {
    */
   enabledMcpServerIds: string[];
   toggleMcpServer: (id: string) => void;
-  addUserMessage: (text: string, attachments?: Attachment[]) => ChatMessage;
+  addUserMessage: (
+    text: string,
+    attachments?: Attachment[],
+    questionAnswers?: QuestionAnswer[]
+  ) => ChatMessage;
   addAttachment: (attachment: Attachment) => void;
   updateAttachment: (id: string, patch: Partial<Attachment>) => void;
   removeAttachment: (id: string) => void;
@@ -69,8 +73,8 @@ export const useChatStore = create<ChatStore>((set) => ({
         : [...s.enabledMcpServerIds, id],
     })),
 
-  addUserMessage: (text, attachments) => {
-    const msg = createUserMessage(text, attachments);
+  addUserMessage: (text, attachments, questionAnswers) => {
+    const msg = createUserMessage(text, attachments, questionAnswers);
     set((s) => ({ messages: [...s.messages, msg] }));
     return msg;
   },

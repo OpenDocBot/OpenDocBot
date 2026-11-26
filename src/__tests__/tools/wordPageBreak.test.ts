@@ -52,7 +52,8 @@ function installWordMock(paragraphTexts: string[], persistPageBreakBefore = true
           styleBuiltIn: "Normal",
           style: "",
           outlineLevel: 0,
-          listItemOrNullObject: { isNullObject: true },
+          listItemOrNullObject: { isNullObject: true, load: vi.fn() },
+          listOrNullObject: { isNullObject: true, load: vi.fn(), id: 0 },
           inlinePictures: { items: [], load: vi.fn() },
           load: vi.fn(function (this: unknown) {
             return this;
@@ -232,6 +233,79 @@ describe("set_page_break", () => {
     expect(tocIdx).toBeGreaterThan(0);
     expect(store[tocIdx - 1].text).toBe("\f");
     expect(store[tocIdx - 1].deleted).toBe(false);
+  });
+
+  it("removes a manual break without deleting a genuine blank paragraph", async () => {
+    const { store } = installWordMock(
+      ["Title", "Subtitle", "", "Table of Contents", "Intro"],
+      false
+    );
+    await executeTool("set_page_break", { heading_text: "Table of Contents" });
+    expect(store.filter((entry) => !entry.deleted)).toHaveLength(6);
+
+    const result = JSON.parse(
+      await executeTool("set_page_break", {
+        heading_text: "Table of Contents",
+        remove: true,
+      })
+    );
+
+    expect(result).toMatchObject({
+      success: true,
+      action: "remove",
+      method: "manual",
+    });
+    const live = store.filter((entry) => !entry.deleted);
+    expect(live).toHaveLength(5);
+    expect(live.some((entry) => entry.text === "")).toBe(true);
+  });
+
+  it("removes a manual break when the target paragraph is the break itself", async () => {
+    const { store } = installWordMock(["Title", "\f", "Intro"], false);
+
+    const result = JSON.parse(
+      await executeTool("set_page_break", { paragraph: 1, remove: true })
+    );
+
+    expect(result).toMatchObject({
+      success: true,
+      action: "remove",
+      method: "manual",
+      removed_paragraphs: 1,
+      verified: true,
+    });
+    expect(store.find((entry) => entry.text === "\f")?.deleted).toBe(true);
+    expect(store.filter((entry) => !entry.deleted).map((entry) => entry.text)).toEqual([
+      "Title",
+      "Intro",
+    ]);
+  });
+
+  it("returns verified:false when there is no break to remove", async () => {
+    installWordMock(["Title", "Intro"], false);
+
+    const result = JSON.parse(
+      await executeTool("set_page_break", { paragraph: 0, remove: true })
+    );
+
+    expect(result).toMatchObject({
+      success: false,
+      action: "remove",
+      method: "none",
+      verified: false,
+    });
+    expect(result.error).toMatch(/No page break found/);
+  });
+
+  it("refuses to delete a paragraph with text and an embedded manual break", async () => {
+    const { store } = installWordMock(["Title", "Text with break\f"], false);
+
+    const result = JSON.parse(
+      await executeTool("set_page_break", { paragraph: 1, remove: true })
+    );
+
+    expect(result.error).toMatch(/embedded in a paragraph/);
+    expect(store[1].deleted).toBe(false);
   });
 
   it("resolves heading_text by unique substring when exact match fails", async () => {

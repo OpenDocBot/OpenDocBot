@@ -3,8 +3,12 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ConnectionTest } from "../../components/settings/ConnectionTest";
+import { isProxyEnabled } from "../../lib/proxyEnabled";
 import type { ProviderConfig } from "../../store/settingsStore";
 
+vi.mock("../../lib/proxyEnabled", () => ({ isProxyEnabled: vi.fn() }));
+
+const isProxyEnabledMock = vi.mocked(isProxyEnabled);
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
 const testConfig: ProviderConfig = {
@@ -31,6 +35,7 @@ const testConfig: ProviderConfig = {
 beforeEach(() => {
   vi.restoreAllMocks();
   localStorage.clear();
+  isProxyEnabledMock.mockReturnValue(true);
 });
 
 const foundryConfig: ProviderConfig = {
@@ -158,6 +163,60 @@ describe("ConnectionTest", () => {
     expect(link.target).toBe("_blank");
   });
 
+  it("shows a self-hosting error for OpenCode when the proxy is unavailable", async () => {
+    const user = userEvent.setup();
+    isProxyEnabledMock.mockReturnValue(false);
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+
+    render(
+      <ConnectionTest
+        config={{
+          ...testConfig,
+          presetId: "custom",
+          baseUrl: "https://opencode.ai/zen/go/v1",
+          model: "qwen3.8-max",
+        }}
+      />
+    );
+    await user.click(screen.getByText("Test Connection"));
+
+    await waitFor(() => {
+      expect(screen.getByText(/requires the self-hosted proxy/i)).toBeDefined();
+    });
+    expect(screen.getByText("Failed")).toBeDefined();
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    const link = screen.getByRole("link", { name: /check the setup guide/i }) as HTMLAnchorElement;
+    expect(link.href).toBe("https://opendocbot.com/docs/providers/opencode");
+  });
+
+  it("asks for the proxy checkbox on a self-hosted OpenCode build", async () => {
+    const user = userEvent.setup();
+    isProxyEnabledMock.mockReturnValue(true);
+    const fetchSpy = vi.spyOn(globalThis, "fetch");
+
+    render(
+      <ConnectionTest
+        config={{
+          ...testConfig,
+          presetId: "custom",
+          baseUrl: "https://opencode.ai/zen/go/v1",
+          model: "qwen3.8-max",
+          proxyRequests: false,
+        }}
+      />
+    );
+    await user.click(screen.getByText("Test Connection"));
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(/Proxy API requests through this server/)
+      ).toBeDefined();
+    });
+    expect(screen.getByText("Failed")).toBeDefined();
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
   it("skips the request with a friendly error when no model is selected", async () => {
     const user = userEvent.setup();
     const fetchSpy = vi.spyOn(globalThis, "fetch");
@@ -207,6 +266,7 @@ describe("ConnectionTest", () => {
           presetId: "custom",
           baseUrl: "https://opencode.ai/zen/go/v1",
           model: "qwen3.8-max",
+          proxyRequests: true,
           customHeaders: { "x-opencode-session": "$SESSION_ID" },
         }}
       />
@@ -216,8 +276,83 @@ describe("ConnectionTest", () => {
     await waitFor(() => {
       expect(screen.getByText(/connected/i)).toBeDefined();
     });
-    const headers = (init?.headers ?? {}) as Record<string, string>;
-    expect(headers["x-opencode-session"]).toMatch(UUID_RE);
+    const headers = new Headers(init?.headers);
+    expect(headers.get("x-opencode-session")).toMatch(UUID_RE);
+  });
+
+  it("sends store:false for OpenAI by default", async () => {
+    const user = userEvent.setup();
+    let body: Record<string, unknown> | undefined;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (_input, init) => {
+      body = JSON.parse(init?.body as string) as Record<string, unknown>;
+      return { ok: true, json: () => Promise.resolve({}) } as Response;
+    });
+
+    render(<ConnectionTest config={testConfig} />);
+    await user.click(screen.getByText("Test Connection"));
+
+    await waitFor(() => {
+      expect(body?.store).toBe(false);
+    });
+  });
+
+  it("sends store:true for OpenAI when storage is allowed", async () => {
+    const user = userEvent.setup();
+    let body: Record<string, unknown> | undefined;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (_input, init) => {
+      body = JSON.parse(init?.body as string) as Record<string, unknown>;
+      return { ok: true, json: () => Promise.resolve({}) } as Response;
+    });
+
+    render(<ConnectionTest config={{ ...testConfig, allowResponseStorage: true }} />);
+    await user.click(screen.getByText("Test Connection"));
+
+    await waitFor(() => {
+      expect(body?.store).toBe(true);
+    });
+  });
+
+  it("sends store:false for Foundry by default", async () => {
+    const user = userEvent.setup();
+    let body: Record<string, unknown> | undefined;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (_input, init) => {
+      body = JSON.parse(init?.body as string) as Record<string, unknown>;
+      return { ok: true, json: () => Promise.resolve({}) } as Response;
+    });
+
+    render(<ConnectionTest config={foundryConfig} />);
+    await user.click(screen.getByText("Test Connection"));
+
+    await waitFor(() => {
+      expect(body?.store).toBe(false);
+    });
+  });
+
+  it("omits store for unsupported presets", async () => {
+    const user = userEvent.setup();
+    let body: Record<string, unknown> | undefined;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (_input, init) => {
+      body = JSON.parse(init?.body as string) as Record<string, unknown>;
+      return { ok: true, json: () => Promise.resolve({}) } as Response;
+    });
+
+    render(
+      <ConnectionTest
+        config={{
+          ...testConfig,
+          presetId: "deepseek",
+          baseUrl: "https://api.deepseek.com",
+          model: "deepseek-v4-flash",
+          allowResponseStorage: true,
+        }}
+      />
+    );
+    await user.click(screen.getByText("Test Connection"));
+
+    await waitFor(() => {
+      expect(body).toBeDefined();
+    });
+    expect(body).not.toHaveProperty("store");
   });
 
   it("omits custom headers for non-Custom presets", async () => {

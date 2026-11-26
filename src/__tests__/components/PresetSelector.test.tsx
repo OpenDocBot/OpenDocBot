@@ -61,6 +61,14 @@ describe("PresetSelector", () => {
     expect(preset?.baseUrl).toBe(preset?.regions?.global);
   });
 
+  it("only OpenAI and Foundry support response storage", () => {
+    for (const preset of getPresets()) {
+      expect(preset.supportsResponseStorage === true).toBe(
+        preset.id === "openai" || preset.id === "foundry"
+      );
+    }
+  });
+
   it("all presets default to 8192 max tokens", () => {
     for (const p of getPresets()) {
       expect(p.maxTokens).toBe(8192);

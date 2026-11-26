@@ -78,6 +78,11 @@ export interface ChatOptions {
    */
   useLegacyChatCompletions?: boolean;
   /**
+   * OpenAI response-storage flag. Set only for endpoints that support it;
+   * undefined omits the field so the provider keeps its default.
+   */
+  store?: boolean;
+  /**
    * Free-form reasoning-effort label (e.g. "low", "medium", "high", "xhigh",
    * "max"). Sent verbatim to the provider's reasoning/effort field when set;
    * omitted or empty means don't send (use the provider default).

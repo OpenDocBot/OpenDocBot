@@ -130,6 +130,33 @@ describe("useChat — empty-result guard", () => {
   });
 });
 
+describe("useChat — question answers", () => {
+  it("passes structured answers to the user message", async () => {
+    mockedRunAgentLoop.mockResolvedValue({
+      content: "ok",
+      iterations: 1,
+      finishReason: "stop",
+    });
+
+    const { result } = renderHook(() => useChat());
+    const questionAnswers = [
+      { header: "Tarea", answer: "Revisar contenido clínico" },
+      { header: "Ampliación", answer: "Sugiéreme tú" },
+    ];
+
+    await act(async () => {
+      await result.current.sendMessage(
+        "[Tarea] Revisar contenido clínico; [Ampliación] Sugiéreme tú",
+        undefined,
+        undefined,
+        questionAnswers
+      );
+    });
+
+    expect(useChatStore.getState().messages[0].questionAnswers).toEqual(questionAnswers);
+  });
+});
+
 describe("useChat — custom instructions", () => {
   it("passes customInstructions to runAgentLoop", async () => {
     useSettingsStore.setState({
@@ -168,6 +195,73 @@ describe("useChat — custom instructions", () => {
     });
 
     expect(capturedCustom).toBe("");
+  });
+});
+
+describe("useChat — response storage", () => {
+  function captureStore() {
+    const out: { store?: boolean } = {};
+    mockedRunAgentLoop.mockImplementation(async (_p, _t, options) => {
+      out.store = options.store;
+      return { content: "ok", iterations: 1, finishReason: "stop" };
+    });
+    return out;
+  }
+
+  it("passes store:false for OpenAI by default", async () => {
+    useSettingsStore.setState({
+      config: {
+        ...useSettingsStore.getState().config,
+        presetId: "openai",
+        baseUrl: "https://api.openai.com/v1",
+      },
+    });
+    const out = captureStore();
+
+    const { result } = renderHook(() => useChat());
+    await act(async () => {
+      await result.current.sendMessage("hi");
+    });
+
+    expect(out.store).toBe(false);
+  });
+
+  it("passes store:true for OpenAI when storage is allowed", async () => {
+    useSettingsStore.setState({
+      config: {
+        ...useSettingsStore.getState().config,
+        presetId: "openai",
+        baseUrl: "https://api.openai.com/v1",
+        allowResponseStorage: true,
+      },
+    });
+    const out = captureStore();
+
+    const { result } = renderHook(() => useChat());
+    await act(async () => {
+      await result.current.sendMessage("hi");
+    });
+
+    expect(out.store).toBe(true);
+  });
+
+  it("omits store for presets that do not support it", async () => {
+    useSettingsStore.setState({
+      config: {
+        ...useSettingsStore.getState().config,
+        presetId: "deepseek",
+        baseUrl: "https://api.deepseek.com",
+        allowResponseStorage: true,
+      },
+    });
+    const out = captureStore();
+
+    const { result } = renderHook(() => useChat());
+    await act(async () => {
+      await result.current.sendMessage("hi");
+    });
+
+    expect(out.store).toBeUndefined();
   });
 });
 

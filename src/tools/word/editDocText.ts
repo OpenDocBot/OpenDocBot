@@ -82,9 +82,11 @@ toolRegistry.register(editDocText, async (args) => {
           }
 
           const unescaped = newText.replace(/\\n/g, "\n").replace(/\\\\/g, "\\");
-          searchResults.items[0].insertText(unescaped, "Replace");
+          const replacedRange = searchResults.items[0].insertText(unescaped, "Replace");
+          const finalPara = replacedRange.paragraphs.getFirst();
+          finalPara.load("text");
           await context.sync();
-          return { success: true, replaced: true };
+          return { success: true, replaced: true, final_text: finalPara.text };
         }
 
         // Multi-paragraph: find first para, verify subsequent, expand range
@@ -154,10 +156,12 @@ toolRegistry.register(editDocText, async (args) => {
         const fullRange = rStart.expandTo(rEnd);
 
         const unescaped = newText.replace(/\\n/g, "\n").replace(/\\\\/g, "\\");
-        fullRange.insertText(unescaped, "Replace");
+        const replacedRange = fullRange.insertText(unescaped, "Replace");
+        const finalPara = replacedRange.paragraphs.getFirst();
+        finalPara.load("text");
         await context.sync();
 
-        return { success: true, replaced: true };
+        return { success: true, replaced: true, final_text: finalPara.text };
       });
 
       if (typeof result === "object" && "error" in result && result.error) {

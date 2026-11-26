@@ -87,6 +87,60 @@ function findIndexByText(paragraphs: { text: string }[], text: string): number {
   return -1;
 }
 
+interface RemoveResult {
+  action: "remove";
+  method: "none" | "pageBreakBefore" | "manual";
+  found: boolean;
+  removed: number;
+  targetDeleted: boolean;
+  originalIndex: number;
+  targetIndexAfter: number;
+}
+
+/** Verify in a fresh Word.run that the targeted break is actually gone. */
+async function verifyPageBreakRemoved(removal: RemoveResult): Promise<boolean> {
+  try {
+    return await Word.run(async (context) => {
+      const paragraphs = context.document.body.paragraphs;
+      paragraphs.load("items");
+      await context.sync();
+      for (let i = 0; i < paragraphs.items.length; i++) {
+        paragraphs.items[i].load("text, pageBreakBefore");
+      }
+      await context.sync();
+
+      const items = paragraphs.items as unknown as {
+        text: string;
+        pageBreakBefore?: boolean;
+      }[];
+
+      if (removal.targetDeleted) {
+        const start = Math.max(0, removal.originalIndex - 2);
+        const end = Math.min(items.length, removal.originalIndex + 2);
+        for (let i = start; i < end; i++) {
+          if (items[i].text.includes("\f")) return false;
+        }
+        return true;
+      }
+
+      const idx = removal.targetIndexAfter;
+      if (idx < 0 || idx >= items.length) return false;
+      if (items[idx].pageBreakBefore) return false;
+      if (items[idx].text.includes("\f")) return false;
+
+      if (removal.method === "manual") {
+        for (let i = Math.max(0, idx - 2); i < idx; i++) {
+          if (items[i].text.includes("\f")) return false;
+        }
+      }
+
+      return true;
+    });
+  } catch {
+    return false;
+  }
+}
+
 toolRegistry.register(setPageBreak, async (args) => {
   const paragraphIndex = args.paragraph as number | undefined;
   const headingText = args.heading_text as string | undefined;
@@ -135,37 +189,70 @@ toolRegistry.register(setPageBreak, async (args) => {
       await context.sync();
 
       if (remove) {
-        let method = "none";
-        if ((target as unknown as { pageBreakBefore?: boolean }).pageBreakBefore) {
-          (target as unknown as { pageBreakBefore: boolean }).pageBreakBefore = false;
-          method = "pageBreakBefore";
-        }
-        // A manual \f break sits 1-2 paragraphs before the target, with an
-        // empty artifact between it and the break (insertBreak yields
-        // [empty artifact, \f, target]). Remove the break and any artifact.
         const scanFrom = Math.max(0, targetIdx - 2);
         for (let j = scanFrom; j < targetIdx; j++) {
           paragraphs.items[j].load("text");
         }
         await context.sync();
 
+        const targetText = target.text;
+        const targetHasManual = targetText.includes("\f");
+        if (targetHasManual && targetText.replace(/\f/g, "").trim().length > 0) {
+          return {
+            error:
+              "The manual page break is embedded in a paragraph that also contains text. Remove it with execute_office_js so the paragraph is not deleted.",
+          };
+        }
+
         const toDelete: number[] = [];
         for (let j = scanFrom; j < targetIdx; j++) {
-          const t = paragraphs.items[j].text;
-          if (t.includes("\f")) {
-            method = "manual";
-            toDelete.push(j);
-            if (j > 0 && paragraphs.items[j - 1].text.trim().length === 0) {
-              toDelete.push(j - 1);
-            }
-            break;
+          const text = paragraphs.items[j].text;
+          if (!text.includes("\f")) continue;
+          if (text.replace(/\f/g, "").trim().length > 0) {
+            return {
+              error:
+                "A manual page break is embedded in a nearby paragraph that also contains text. Remove it with execute_office_js so the paragraph is not deleted.",
+            };
           }
+          toDelete.push(j);
         }
+
+        let method: RemoveResult["method"] = "none";
+        let found = false;
+        let removed = 0;
+        let targetDeleted = false;
+
+        if ((target as unknown as { pageBreakBefore?: boolean }).pageBreakBefore) {
+          (target as unknown as { pageBreakBefore: boolean }).pageBreakBefore = false;
+          method = "pageBreakBefore";
+          found = true;
+        }
+
+        if (targetHasManual) {
+          found = true;
+          method = "manual";
+          target.delete();
+          targetDeleted = true;
+          removed += 1;
+        }
+
         for (let j = toDelete.length - 1; j >= 0; j--) {
           paragraphs.items[toDelete[j]].delete();
+          removed += 1;
+          method = "manual";
+          found = true;
         }
+
         await context.sync();
-        return { success: true, action: "remove", method, verified: true };
+        return {
+          action: "remove" as const,
+          method,
+          found,
+          removed,
+          targetDeleted,
+          originalIndex: targetIdx,
+          targetIndexAfter: targetIdx - toDelete.length,
+        };
       }
 
       // Add: set the property.
@@ -175,8 +262,34 @@ toolRegistry.register(setPageBreak, async (args) => {
     });
 
     if ("error" in phase1) return JSON.stringify(phase1);
-    // Remove happened entirely in phase 1.
-    if ("action" in phase1) return JSON.stringify(phase1);
+    if ("action" in phase1) {
+      const removal = phase1 as RemoveResult;
+      if (!removal.found) {
+        return JSON.stringify({
+          success: false,
+          action: "remove",
+          method: "none",
+          verified: false,
+          error: "No page break found on or before the target paragraph.",
+        });
+      }
+
+      const verified = await verifyPageBreakRemoved(removal);
+      return JSON.stringify({
+        success: true,
+        action: "remove",
+        method: removal.method,
+        removed_paragraphs: removal.removed,
+        ...(removal.targetDeleted ? {} : { paragraph: removal.targetIndexAfter }),
+        verified,
+        ...(verified
+          ? {}
+          : {
+              warning:
+                "The removal was attempted but could not be confirmed in a fresh document load. Re-read with verify_doc.",
+            }),
+      });
+    }
 
     const targetText = (phase1 as { text: string }).text.trim();
 

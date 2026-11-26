@@ -1,10 +1,15 @@
-import { describe, it, expect, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { act, render, screen, fireEvent, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "../App";
 import { useSettingsStore } from "../store/settingsStore";
 import { useChatStore } from "../store/chatStore";
+import { useTodoStore } from "../store/todoStore";
 import { resetSession } from "../chat/session";
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 beforeEach(() => {
   localStorage.clear();
@@ -37,7 +42,9 @@ beforeEach(() => {
     isLoading: false,
     error: null,
     currentToolName: null,
+    pendingApproval: null,
   });
+  useTodoStore.getState().clearTodos();
 });
 
 describe("App", () => {
@@ -86,6 +93,93 @@ describe("App", () => {
     await waitFor(() => {
       expect(screen.getByText(/write, edit, or format/i)).toBeDefined();
     });
+  });
+  it("keeps the HITL approval outside the scroll area when tasks are visible", async () => {
+    useTodoStore.getState().createTasks([
+      { title: "Review the report", status: "in_progress" },
+    ]);
+    useChatStore.setState({
+      pendingApproval: {
+        toolName: "edit_doc_text",
+        label: "Edit the report",
+        args: {},
+      },
+    });
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText(/action needs your approval/i)).toBeDefined();
+    });
+    expect(screen.getByText("Tasks")).toBeDefined();
+    expect(screen.getByRole("button", { name: "Approve" })).toBeDefined();
+
+    const approval = screen.getByText(/action needs your approval/i);
+    const viewport = document.querySelector('[data-slot="scroll-area-viewport"]');
+    expect(viewport).not.toBeNull();
+    expect(viewport?.contains(approval)).toBe(false);
+  });
+
+
+  it("starts smooth auto-follow when a message arrives while at the bottom", async () => {
+    const raf = vi.fn(() => 1);
+    vi.stubGlobal("requestAnimationFrame", raf);
+    vi.stubGlobal("cancelAnimationFrame", vi.fn());
+
+    render(<App />);
+    await waitFor(() => {
+      expect(screen.getByPlaceholderText("Type your request...")).toBeDefined();
+    });
+
+    const viewport = document.querySelector(
+      '[data-slot="scroll-area-viewport"]'
+    ) as HTMLDivElement;
+    Object.defineProperty(viewport, "scrollHeight", { configurable: true, value: 1000 });
+    Object.defineProperty(viewport, "clientHeight", { configurable: true, value: 400 });
+    viewport.scrollTop = 600;
+
+    act(() => {
+      useChatStore.getState().addUserMessage("new message");
+    });
+
+    await waitFor(() => {
+      expect(raf).toHaveBeenCalled();
+    });
+  });
+
+  it("shows a jump-to-latest button after scrolling away and hides it on click", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByPlaceholderText("Type your request...")).toBeDefined();
+    });
+
+    const viewport = document.querySelector(
+      '[data-slot="scroll-area-viewport"]'
+    ) as HTMLDivElement;
+    expect(viewport).not.toBeNull();
+    Object.defineProperty(viewport, "scrollHeight", { configurable: true, value: 1000 });
+    Object.defineProperty(viewport, "clientHeight", { configurable: true, value: 400 });
+    viewport.scrollTop = 0;
+    fireEvent.scroll(viewport);
+
+    act(() => {
+      useChatStore.getState().addUserMessage("new message");
+    });
+
+    await waitFor(() => {
+      expect(screen.getByRole("button", { name: /scroll to latest/i })).toBeDefined();
+    });
+    const newMessagesButton = screen.getByRole("button", {
+      name: /new messages\. scroll to latest/i,
+    });
+    expect(newMessagesButton.getAttribute("title")).toBe("New messages");
+
+    vi.stubGlobal("requestAnimationFrame", vi.fn(() => 1));
+    vi.stubGlobal("cancelAnimationFrame", vi.fn());
+    await user.click(newMessagesButton);
+    expect(newMessagesButton).not.toBeInTheDocument();
   });
 
   it("has send button disabled with empty input", async () => {

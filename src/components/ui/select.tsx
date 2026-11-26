@@ -7,6 +7,7 @@ interface Option {
 }
 
 interface SelectProps {
+  id?: string;
   value: string;
   onValueChange: (value: string) => void;
   options: Option[];
@@ -15,9 +16,10 @@ interface SelectProps {
   disabled?: boolean;
 }
 
-function Select({ value, onValueChange, options, placeholder, className, disabled }: SelectProps) {
+function Select({ id, value, onValueChange, options, placeholder, className, disabled }: SelectProps) {
   return (
     <select
+      id={id}
       value={value}
       onChange={(e) => onValueChange(e.target.value)}
       disabled={disabled}

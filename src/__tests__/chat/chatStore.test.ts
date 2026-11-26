@@ -23,6 +23,19 @@ describe("chatStore — messages", () => {
     expect(msg.content).toBe("Hello");
   });
 
+  it("addUserMessage stores structured question answers", () => {
+    const msg = useChatStore.getState().addUserMessage(
+      "[Tarea] Revisar contenido clínico",
+      undefined,
+      [{ header: "Tarea", answer: "Revisar contenido clínico" }]
+    );
+
+    expect(msg.questionAnswers).toEqual([
+      { header: "Tarea", answer: "Revisar contenido clínico" },
+    ]);
+    expect(msg.content).toBe("[Tarea] Revisar contenido clínico");
+  });
+
   it("addAssistantPlaceholder creates a placeholder", () => {
     const msg = useChatStore.getState().addAssistantPlaceholder();
     expect(msg.role).toBe("assistant");

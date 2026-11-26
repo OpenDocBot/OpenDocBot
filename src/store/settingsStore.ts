@@ -14,6 +14,9 @@ export interface ProviderConfig {
   enableCache: boolean;
   recacheThreshold: number;
   useLegacyChatCompletions: boolean;
+  /** Allow OpenAI to persist generated responses (`store: true`). Only applies
+   * to presets that support the parameter; false means `store: false`. */
+  allowResponseStorage?: boolean;
   /** Free-form reasoning effort label (e.g. low, medium, high, xhigh, max).
    * Empty string = off (don't send, use the provider default). */
   reasoningEffort: string;
@@ -54,6 +57,7 @@ interface SettingsState {
   setEnableCache: (value: boolean) => void;
   setRecacheThreshold: (value: number) => void;
   setUseLegacyChatCompletions: (value: boolean) => void;
+  setAllowResponseStorage: (value: boolean) => void;
   setReasoningEffort: (value: string) => void;
   setProxyRequests: (value: boolean) => void;
   setAnthropicCacheTtl: (value: "5m" | "1h") => void;
@@ -83,6 +87,7 @@ export const DEFAULT_PROVIDER_CONFIG: ProviderConfig = {
   enableCache: true,
   recacheThreshold: 2000,
   useLegacyChatCompletions: false,
+  allowResponseStorage: false,
   reasoningEffort: "",
   proxyRequests: false,
   anthropicCacheTtl: "5m",
@@ -127,6 +132,9 @@ export const useSettingsStore = create<SettingsState>()(
 
       setUseLegacyChatCompletions: (useLegacyChatCompletions) =>
         set((s) => ({ config: { ...s.config, useLegacyChatCompletions } })),
+
+      setAllowResponseStorage: (allowResponseStorage) =>
+        set((s) => ({ config: { ...s.config, allowResponseStorage } })),
 
       setReasoningEffort: (reasoningEffort) =>
         set((s) => ({ config: { ...s.config, reasoningEffort } })),

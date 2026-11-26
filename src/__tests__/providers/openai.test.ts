@@ -233,6 +233,53 @@ describe("chat — request formation", () => {
     expect(body.max_completion_tokens).toBe(100);
   });
 
+  it("sends store:false when configured", async () => {
+    const fetchMock = mockFetchOk({
+      id: "x",
+      choices: [{ message: { content: "ok" }, finish_reason: "stop" }],
+    });
+    await provider.chat([{ role: "user", content: "Hi" }], [], {
+      apiKey: "sk-test",
+      model: "gpt-4o",
+      store: false,
+    });
+    const body = JSON.parse(
+      (fetchMock.mock.calls[0][1] as RequestInit).body as string
+    );
+    expect(body.store).toBe(false);
+  });
+
+  it("sends store:true when configured", async () => {
+    const fetchMock = mockFetchOk({
+      id: "x",
+      choices: [{ message: { content: "ok" }, finish_reason: "stop" }],
+    });
+    await provider.chat([{ role: "user", content: "Hi" }], [], {
+      apiKey: "sk-test",
+      model: "gpt-4o",
+      store: true,
+    });
+    const body = JSON.parse(
+      (fetchMock.mock.calls[0][1] as RequestInit).body as string
+    );
+    expect(body.store).toBe(true);
+  });
+
+  it("omits store when not configured", async () => {
+    const fetchMock = mockFetchOk({
+      id: "x",
+      choices: [{ message: { content: "ok" }, finish_reason: "stop" }],
+    });
+    await provider.chat([{ role: "user", content: "Hi" }], [], {
+      apiKey: "sk-test",
+      model: "gpt-4o",
+    });
+    const body = JSON.parse(
+      (fetchMock.mock.calls[0][1] as RequestInit).body as string
+    );
+    expect(body).not.toHaveProperty("store");
+  });
+
   it("sends reasoning_effort when reasoningEffort is set", async () => {
     const fetchMock = mockFetchOk({
       id: "x",

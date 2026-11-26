@@ -5,10 +5,15 @@ import { parseSkillInvocation } from "./skills/invoke";
 import { availableSkills } from "./skills/availability";
 import { getHost } from "../office";
 import { getProvider } from "../providers/registry";
-import { isConfigured, getPresetInfo, useEffectiveConfig } from "../lib/effectiveConfig";
+import {
+  isConfigured,
+  getPresetInfo,
+  getStoreOption,
+  useEffectiveConfig,
+} from "../lib/effectiveConfig";
 import { runAgentLoop } from "./agentLoop";
 import { debugLog } from "../lib/debugLog";
-import type { Attachment } from "./types";
+import type { Attachment, QuestionAnswer } from "./types";
 import {
   setAbortController,
   setApprovalResolver,
@@ -61,7 +66,8 @@ export function useChat() {
     async (
       text: string,
       docState?: string,
-      attachments?: Attachment[]
+      attachments?: Attachment[],
+      questionAnswers?: QuestionAnswer[]
     ): Promise<void> => {
       const provider = getProvider(settings.providerId);
       if (!isConfigured(settings)) {
@@ -95,17 +101,17 @@ export function useChat() {
 
       // Custom headers are a Custom-preset feature: only send them when the
       // active preset is Custom (so a preset switch never leaks them).
+      const presetInfo = getPresetInfo(settings);
       const customHeaders =
-        getPresetInfo(settings).presetId === "custom"
-          ? settings.customHeaders
-          : undefined;
+        presetInfo.presetId === "custom" ? settings.customHeaders : undefined;
+      const store = getStoreOption(settings);
 
       const controller = new AbortController();
       setAbortController(controller);
 
       setError(null);
       setActiveQuestions(null);
-      addUserMessage(text, attachments);
+      addUserMessage(text, attachments, questionAnswers);
       clearAttachments();
 
       setRejectedThisTurn(false);
@@ -131,6 +137,7 @@ export function useChat() {
           enableCache: settings.enableCache,
           recacheThreshold: settings.recacheThreshold,
           useLegacyChatCompletions: settings.useLegacyChatCompletions,
+          store,
           reasoningEffort: settings.reasoningEffort,
           proxyRequests: settings.proxyRequests,
           cacheTtl: settings.anthropicCacheTtl,

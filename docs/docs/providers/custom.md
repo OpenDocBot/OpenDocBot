@@ -14,6 +14,12 @@ configured this way: pick the **Provider** whose protocol matches the model,
 point it at the right endpoint, and enable the proxy when the provider blocks
 browser requests.
 
+::: warning OpenCode needs self-hosting
+OpenCode requires the self-hosted proxy. The hosted Microsoft Marketplace
+add-in has no proxy, so OpenCode cannot be used there. See
+[OpenCode](/docs/providers/opencode).
+:::
+
 ::: tip Custom is the escape hatch
 If an OpenAI-compatible endpoint behaves oddly, first try toggling the legacy
 endpoint option. Most incompatibilities are protocol-level, not model-level.

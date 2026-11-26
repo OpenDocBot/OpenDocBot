@@ -79,6 +79,8 @@ export class OpenAICompatibleProvider implements LLMProvider {
       max_completion_tokens: options.maxTokens ?? 4096,
     };
 
+    if (options.store !== undefined) body.store = options.store;
+
     if (tools.length > 0) {
       body.tools = tools.map(serializeTool);
     }
@@ -127,6 +129,8 @@ export class OpenAICompatibleProvider implements LLMProvider {
       input: serializeResponsesInput(messages),
       max_output_tokens: Math.max(options.maxTokens ?? 4096, MIN_RESPONSES_OUTPUT_TOKENS),
     };
+
+    if (options.store !== undefined) body.store = options.store;
 
     const instructions = extractResponsesInstructions(messages);
     if (instructions) {
@@ -208,6 +212,8 @@ export class OpenAICompatibleProvider implements LLMProvider {
       max_completion_tokens: options.maxTokens ?? 4096,
       stream_options: { include_usage: true },
     };
+
+    if (options.store !== undefined) body.store = options.store;
 
     if (tools.length > 0) {
       body.tools = tools.map(serializeTool);
@@ -333,6 +339,8 @@ export class OpenAICompatibleProvider implements LLMProvider {
       stream: true,
       max_output_tokens: Math.max(options.maxTokens ?? 4096, MIN_RESPONSES_OUTPUT_TOKENS),
     };
+
+    if (options.store !== undefined) body.store = options.store;
 
     const instructions = extractResponsesInstructions(messages);
     if (instructions) {

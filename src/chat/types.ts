@@ -35,6 +35,11 @@ export interface Attachment {
   error?: string;
 }
 
+export interface QuestionAnswer {
+  header: string;
+  answer: string;
+}
+
 export interface ChatMessage {
   id: string;
   role: "user" | "assistant" | "tool" | "system";
@@ -43,6 +48,9 @@ export interface ChatMessage {
   toolCalls?: ToolCallRequest[];
   toolName?: string;
   attachments?: Attachment[];
+  /** Structured selections from the ask_user_question UI, for display only.
+   * The model still receives the plain `content` string. */
+  questionAnswers?: QuestionAnswer[];
   isStreaming?: boolean;
   isThinking?: boolean;
   timestamp: number;
@@ -56,12 +64,18 @@ export interface AgentState {
   streamingContent: string;
 }
 
-export function createUserMessage(text: string, attachments?: Attachment[]): ChatMessage {
+export function createUserMessage(
+  text: string,
+  attachments?: Attachment[],
+  questionAnswers?: QuestionAnswer[]
+): ChatMessage {
   return {
     id: crypto.randomUUID(),
     role: "user",
     content: text,
     attachments: attachments && attachments.length > 0 ? attachments : undefined,
+    questionAnswers:
+      questionAnswers && questionAnswers.length > 0 ? questionAnswers : undefined,
     timestamp: Date.now(),
   };
 }

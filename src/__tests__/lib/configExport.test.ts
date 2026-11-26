@@ -143,6 +143,16 @@ describe("configExport — normalizeImportedConfig", () => {
     expect(normalizeImportedConfig({ maxIterations: 1 })).toEqual({ maxIterations: 1 });
   });
 
+  it("normalizes allowResponseStorage", () => {
+    expect(normalizeImportedConfig({ allowResponseStorage: true })).toEqual({
+      allowResponseStorage: true,
+    });
+    expect(normalizeImportedConfig({ allowResponseStorage: false })).toEqual({
+      allowResponseStorage: false,
+    });
+    expect(normalizeImportedConfig({ allowResponseStorage: "true" })).toEqual({});
+  });
+
   it("normalizes customHeaders and drops non-string/unsafe entries", () => {
     expect(normalizeImportedConfig({ customHeaders: { a: "1", b: 2, "__proto__": "x" } })).toEqual({
       customHeaders: { a: "1" },

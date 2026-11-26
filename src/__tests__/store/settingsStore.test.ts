@@ -12,6 +12,7 @@ const defaultConfig = {
 enableCache: true,
 recacheThreshold: 2000,
 useLegacyChatCompletions: false,
+  allowResponseStorage: false,
   reasoningEffort: "",
       proxyRequests: false,
 anthropicCacheTtl: "5m",
@@ -53,6 +54,7 @@ describe("settingsStore — defaults", () => {
 enableCache: true,
 recacheThreshold: 2000,
 useLegacyChatCompletions: false,
+  allowResponseStorage: false,
   reasoningEffort: "",
       proxyRequests: false,
 anthropicCacheTtl: "5m",
@@ -133,6 +135,14 @@ describe("settingsStore — setters", () => {
     expect(useSettingsStore.getState().config.useLegacyChatCompletions).toBe(true);
     useSettingsStore.getState().setUseLegacyChatCompletions(false);
     expect(useSettingsStore.getState().config.useLegacyChatCompletions).toBe(false);
+  });
+
+  it("setAllowResponseStorage updates correctly and defaults to false", () => {
+    expect(useSettingsStore.getState().config.allowResponseStorage).toBe(false);
+    useSettingsStore.getState().setAllowResponseStorage(true);
+    expect(useSettingsStore.getState().config.allowResponseStorage).toBe(true);
+    useSettingsStore.getState().setAllowResponseStorage(false);
+    expect(useSettingsStore.getState().config.allowResponseStorage).toBe(false);
   });
 
   it("setReasoningEffort updates correctly and defaults to off", () => {

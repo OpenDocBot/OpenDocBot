@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { type ProviderConfig } from "../../store/settingsStore";
 import { getProvider } from "../../providers/registry";
-import { getPresetInfo } from "../../lib/effectiveConfig";
+import { getPresetInfo, getStoreOption } from "../../lib/effectiveConfig";
+import { isProxyEnabled } from "../../lib/proxyEnabled";
 import { Button } from "@/components/ui/button";
 import { Loader2, X } from "lucide-react";
 import { ProviderDocsLink } from "./ProviderDocsLink";
@@ -26,6 +27,17 @@ function markEnterpriseHintSeen() {
   }
 }
 
+/** OpenCode has no preset, so detect it from the configured endpoint. */
+function isOpenCodeEndpoint(baseUrl?: string): boolean {
+  if (!baseUrl) return false;
+  try {
+    const host = new URL(baseUrl).hostname.toLowerCase();
+    return host === "opencode.ai" || host.endsWith(".opencode.ai");
+  } catch {
+    return false;
+  }
+}
+
 interface ConnectionTestProps {
   config: ProviderConfig;
   showEnterpriseHint?: boolean;
@@ -38,6 +50,7 @@ export function ConnectionTest({ config, showEnterpriseHint = true }: Connection
   const [enterpriseHintVisible, setEnterpriseHintVisible] = useState(false);
   const [enterpriseHintPreset, setEnterpriseHintPreset] = useState<string | null>(null);
   const presetId = getPresetInfo(config).presetId;
+  const openCodeEndpoint = isOpenCodeEndpoint(config.baseUrl);
   const hintVisible =
     showEnterpriseHint &&
     enterpriseHintVisible &&
@@ -51,18 +64,35 @@ export function ConnectionTest({ config, showEnterpriseHint = true }: Connection
       return;
     }
 
+    setStatus("testing");
+    setLatency(null);
+    setErrorMsg(null);
+    setEnterpriseHintVisible(false);
+    setEnterpriseHintPreset(null);
+
+    if (openCodeEndpoint) {
+      if (!isProxyEnabled()) {
+        setStatus("error");
+        setErrorMsg(
+          "OpenCode requires the self-hosted proxy. The hosted Marketplace add-in cannot connect to OpenCode. Self-host OpenDocBot or choose another provider."
+        );
+        return;
+      }
+      if (!config.proxyRequests) {
+        setStatus("error");
+        setErrorMsg(
+          'OpenCode requires "Proxy API requests through this server". Enable it in Advanced and try again.'
+        );
+        return;
+      }
+    }
+
     const provider = getProvider(config.providerId);
     // Custom headers only apply to the Custom preset (matches useChat).
     const customHeaders =
       getPresetInfo(config).presetId === "custom"
         ? config.customHeaders
         : undefined;
-
-    setStatus("testing");
-    setLatency(null);
-    setErrorMsg(null);
-    setEnterpriseHintVisible(false);
-    setEnterpriseHintPreset(null);
 
     const start = performance.now();
     try {
@@ -75,6 +105,7 @@ export function ConnectionTest({ config, showEnterpriseHint = true }: Connection
           baseUrl: config.baseUrl || undefined,
           maxTokens: 10,
           useLegacyChatCompletions: config.useLegacyChatCompletions,
+          store: getStoreOption(config),
           reasoningEffort: config.reasoningEffort,
           proxyRequests: config.proxyRequests,
           cacheTtl: config.anthropicCacheTtl,
@@ -127,7 +158,10 @@ export function ConnectionTest({ config, showEnterpriseHint = true }: Connection
           <div className="border border-destructive/30 bg-black/40 p-2.5 max-h-40 overflow-y-auto">
             <pre className="text-xs text-destructive font-mono whitespace-pre-wrap break-all m-0">{errorMsg}</pre>
           </div>
-          <ProviderDocsLink presetId={presetId} label="Check the setup guide" />
+          <ProviderDocsLink
+            presetId={openCodeEndpoint ? "opencode" : presetId}
+            label="Check the setup guide"
+          />
         </div>
       )}
       {hintVisible && (

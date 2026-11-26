@@ -23,6 +23,20 @@ export function getPresetInfo(config: ProviderConfig) {
 }
 
 /**
+ * Resolve the OpenAI `store` parameter for the active preset.
+ *
+ * Only presets with an explicit `supportsResponseStorage` capability send the
+ * field. When supported, `false` means `store: false` and `true` means
+ * `store: true`. Unsupported presets leave it undefined so they keep using
+ * their own defaults.
+ */
+export function getStoreOption(config: ProviderConfig): boolean | undefined {
+  const { preset } = getPresetInfo(config);
+  if (!preset?.supportsResponseStorage) return undefined;
+  return config.allowResponseStorage === true;
+}
+
+/**
  * Whether the active config can actually make a request. Uses the *preset's*
  * `requiresKey` (not the provider's — OpenAI-compatible providers are
  * registered with `requiresKey: false`, which would let an empty key through).
