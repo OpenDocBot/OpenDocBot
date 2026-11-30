@@ -25,5 +25,5 @@
 - Support: https://opendocbot.com/support
 
 ## Contact & Enterprise
-- Inquiries: enterprise@opendocbot.com
+- Inquiries: hello@opendocbot.com
 - Security: privacy@opendocbot.com

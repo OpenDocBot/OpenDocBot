@@ -15,6 +15,7 @@ const sitemapPriorities: Record<string, number> = {
   "/docs/selfhosting": 0.7,
   "/docs/license": 0.3,
   "/privacy": 0.3,
+  "/privacy/changelog": 0.2,
   "/terms": 0.3,
   "/support": 0.3,
 };
@@ -36,7 +37,11 @@ export default defineConfig({
       return items
         .filter((item) => {
           const path = sitemapPath(item.url);
-          return path !== "/README" && path !== "/404";
+          return (
+            path !== "/README" &&
+            path !== "/404" &&
+            !path.startsWith("/privacy/archive/")
+          );
         })
         .map((item) => {
           const path = sitemapPath(item.url);

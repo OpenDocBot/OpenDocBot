@@ -1,11 +1,20 @@
 ---
 title: Privacy Policy
 description: How OpenDocBot handles your data. Local-first, zero-proxy, no cookies, no telemetry.
+version: "2026-11-30"
+effectiveDate: "2026-11-30"
+lastUpdated: "2026-11-30"
 ---
 
 # Privacy Policy
 
-**Last Updated:** 2026
+**Version 2026-11-30** · **Effective 30 November 2026**
+
+[Change history](/privacy/changelog) · [Previous version (2026-10-29)](/privacy/archive/2026-10-29)
+
+This policy covers the hosted OpenDocBot add-in served from `opendocbot.com/app`
+and this documentation site. Self-hosted deployments are operated by you; see
+[Self-Hosting](#_8-self-hosting).
 
 At **OpenDocBot**, privacy is built into our core architecture. This Privacy Policy outlines how our application operates and handles user data.
 
@@ -13,8 +22,9 @@ At **OpenDocBot**, privacy is built into our core architecture. This Privacy Pol
 
 OpenDocBot runs **100% client-side** within the Microsoft Office browser or WebView environment (`Office.js`).
 
-* **No Intermediary Servers:** We do not own, operate, or maintain proxy or backend servers. Your document text, selections, and prompts never pass through or touch any server owned by OpenDocBot.
-* **No Telemetry or Tracking:** We do not collect, store, or transmit personal information, usage analytics, or device identifiers, and we never transmit your document content. The only third-party requests are those you trigger explicitly (your configured AI provider), the optional videos you choose to play (section 4), the optional booking link (section 5), and the hosting infrastructure described in section 6.
+* **No Intermediary Servers:** On the hosted add-in we do not own, operate, or maintain proxy or backend servers. Your document text, selections, and prompts never pass through or touch any server owned by OpenDocBot. The optional server-side proxy exists only in self-hosted deployments, and there you operate it yourself (section 8).
+* **No Telemetry or Tracking:** We do not collect, store, or transmit personal information, usage analytics, or device identifiers, and we never transmit your document content. Within the **add-in**, the only third-party requests are those you trigger explicitly (your configured AI provider, optional local-OCR model downloads from jsDelivr, and any MCP server you configure) plus the initial static asset load from Cloudflare and the Microsoft Office.js CDN (sections 6 and 7). On **this documentation website**, optional third-party requests occur only if you choose to play an embedded tutorial video (section 4) or open the demo booking link (section 5).
+* **Debug export:** For troubleshooting, the add-in keeps a local, in-memory debug log and lets you copy a debug export to your clipboard on demand. Nothing is transmitted automatically. If you share that export, it can contain conversation content, including document text and prompts; see [Features](/docs/features#debug-export).
 
 ### 2. Local Storage, Not Cookies
 
@@ -22,25 +32,54 @@ OpenDocBot does **not** set or read any cookies of its own, and we run **no anal
 
 Configuration and state are kept in your browser or WebView **`localStorage`**, on your device:
 
-* **The add-in** stores your settings and API keys (`opendocbot-settings`) and an anonymous session id (`opendocbot-session-id`) so it can remember your setup between uses. This data never leaves your device.
-* **This documentation site** stores a search index and your theme preference in `localStorage`.
+| Key | What it holds |
+|---|---|
+| `opendocbot-settings` | Settings, including your provider, endpoint, model, API key, custom instructions and custom-header values. |
+| `opendocbot-chat-session-id` | A stable per-conversation id used for the `$SESSION_ID` custom-header variable. Regenerated when you clear the conversation. |
+| `opendocbot-session-id` | Session id for a self-hosted instance with SSO enabled. Not present on the hosted add-in. |
+| `opendocbot-skills` | Your skills library. |
+| `opendocbot-mcp` | MCP server definitions, including any API key or OAuth client secret you entered. |
+| `opendocbot-mcp-tokens` | OAuth access and refresh tokens for MCP servers you signed in to. |
+| `opendocbot-managed-config:<origin>` | Cached managed configuration on a self-hosted instance. |
+| `opendocbot-enterprise-hint-seen` | A UI flag so the "Enterprise use" hint appears only once. |
+
+Notes:
+
+* **Conversation history is not persisted.** Messages, prompts, responses, reasoning and tool calls are kept in memory only for the open taskpane. They are discarded when the taskpane reloads (closing and reopening the document) or when you click **Clear conversation**.
+* **How local values are protected.** Data in `localStorage` is isolated to the add-in's origin inside the Office WebView (`same-origin policy`) and is blocked from model-executed scripts by the code execution sandbox. Because the add-in does not require a per-session master password, it does not add a separate application-level encryption wrapper in `localStorage`; protection at rest relies on your operating system's user account controls and full-disk encryption (such as FileVault on macOS or BitLocker on Windows). When you export your configuration to a file, that export is encrypted with a passphrase using **Argon2id + AES-256-GCM**. Avoid saving credentials on shared or untrusted OS user profiles.
+* **This documentation site** stores local search UI preferences (`vitepress:local-search-*`) in `localStorage` and `sessionStorage` when you use the search box.
 
 This storage is **strictly necessary** to provide the service you request, so no cookie-consent banner is required. You can clear it at any time by clearing your browser/add-in cache in Microsoft Office.
 
-### 3. Direct Provider Connections
+### 3. Direct Provider Connections & Document Content
 
 All API requests generated by the add-in are made via **direct connections (HTTP/HTTPS) from your device to your selected provider**:
 
 * **Local Models (Ollama, LM Studio):** Requests are sent directly over HTTP/HTTPS to your local or private network endpoint (e.g., `http://localhost:11434`) without leaving your local environment.
 * **Cloud Providers (OpenAI, Anthropic, etc.):** Requests are sent directly over encrypted HTTPS from your machine to the provider's API using the API key you provided. Data handling on their end is governed by the respective provider's privacy policy.
 
-### 4. Embedded Videos (YouTube)
+To answer a request, the add-in reads the open document and sends it to your provider. By design, that includes more than the text you type:
 
-Some documentation pages include optional video tutorials hosted on YouTube. These embeds use a **click-to-play** facade: **no request is made to YouTube or Google until you click the play button**. Only then does your browser load the privacy-enhanced player (`youtube-nocookie.com`) and connect directly to Google, which may receive your IP address and set cookies as described in Google's own privacy policy. Watching a video is always your explicit choice; nothing is loaded in the background.
+* **Document context (`<doc_state>`)** is prepended to every message:
+  * **Word:** paragraph, word and inline-image counts; the heading outline (up to 120 headings); and page-break markers. For documents of **5,000 characters or fewer, the full text is included**; for larger documents, the **first 80 paragraphs** (up to 200 characters each) are included.
+  * **Excel:** the workbook name, worksheet count, active sheet name, and for each worksheet its dimensions and a preview of the **first 10 rows × 8 columns** (up to 30 characters per cell).
+  * **PowerPoint:** the presentation title, slide count, and for the **first 20 slides** the slide ID, layout name, shape count, and first text snippet (up to 80 characters).
+* **Your selection (`<user_selection>`)** is included when you have content selected in **Word** (up to 1,000 characters) or **Excel** (selected range address and cell values, up to 30 characters per cell).
+* **Attachments** you add to a message are converted to Markdown in your browser, and only the extracted text is sent with the message. Scanned-PDF OCR also runs locally.
+* **Custom instructions and skills** you enable are sent as part of the prompt.
+* During the agent loop, the model may call tools that read further parts of the document and return them to the provider.
 
-### 5. Booking a demo (Cal.com)
+Nothing in that flow passes through OpenDocBot servers on the hosted add-in; it goes from your device to the provider you configured.
 
-The enterprise page links to Cal.com, a third-party scheduling service. Cal.com
+**Response storage.** For the OpenAI and Microsoft Foundry presets, the add-in sends `store: false` by default. You can opt into storage in Settings; see [Configuration → Response storage](/docs/configuration#response-storage). OpenDocBot does not retrieve stored responses or use response IDs, and conversation history stays local either way.
+
+### 4. Embedded Videos (YouTube — Documentation Site Only)
+
+Some pages on **this documentation website** include optional video tutorials hosted on YouTube (**the Office add-in itself contains no video embeds and never contacts YouTube**). These embeds use a **click-to-play** facade: **no request is made to YouTube or Google until you click the play button**. Only then does your browser load the privacy-enhanced player (`youtube-nocookie.com`) and connect directly to Google, which may receive your IP address and set cookies as described in Google's own privacy policy. Watching a video is always your explicit choice; nothing is loaded in the background.
+
+### 5. Booking a Demo (Cal.com — Website Only)
+
+The `/enterprise` page on **this website** links to Cal.com, a third-party scheduling service (**the Office add-in itself never loads or contacts Cal.com**). Cal.com
 is not loaded until you click the booking link. When you book a call, Cal.com
 receives the information you submit, such as your name, email, company and
 answers, and processes it under its own privacy policy. We use that information
@@ -50,7 +89,27 @@ only to prepare for and follow up on the call.
 
 The hosted instance of OpenDocBot is served as static assets from **Cloudflare** infrastructure (Workers/Pages). Cloudflare processes standard, transient connection metadata (such as IP addresses and request logs) solely to operate the service and mitigate abuse, and may set a strictly necessary security cookie (for example `__cf_bm`) for bot protection. This metadata is not used by OpenDocBot for tracking, profiling, or marketing, and it never includes your document content, prompts, selections, or API keys. Those never reach our servers.
 
-### 7. Self-Hosting
+The add-in also loads the Microsoft Office.js library from Microsoft's CDN
+(`appsforoffice.microsoft.com`), and on a self-hosted instance it may be served
+from your own host. Like any HTTPS request, that connection exposes standard
+metadata such as your IP address and user agent, but not document content,
+prompts, or API keys.
+
+### 7. Third-Party Services at a Glance
+
+| Service | Applies to | When it is contacted | What it can receive |
+|---|---|---|---|
+| **Cloudflare** | Hosted add-in & documentation site | Loading the hosted add-in (`opendocbot.com/app`) and this site | IP address, request metadata, bot-protection cookie. |
+| **Microsoft Office.js CDN** | Add-in | Loading the add-in | IP address, request metadata. |
+| **jsDelivr** | Add-in | Only when you run OCR on a scanned PDF | IP address, request metadata; it serves the OCR runtime and language model to your device. No document images or text are sent. |
+| **Your AI provider** | Add-in | Every request you send | Prompts, document context, selections, attachments, and your API key as an auth header. |
+| **MCP servers you add** | Add-in | When enabled in a conversation and called | The data included in the tool call. OpenDocBot does not proxy these requests. |
+| **YouTube (`youtube-nocookie.com`)** | Documentation site only (not the add-in) | Only after you click play on an embedded tutorial video | IP address; may set cookies under Google's policy. |
+| **Cal.com** | Website (`/enterprise`) only (not the add-in) | Only when you open the booking link | The details you submit. |
+
+*(Note: Installing or updating the add-in through the Microsoft Marketplace is handled by Microsoft as part of your Microsoft 365 environment; the running add-in itself does not contact the Microsoft Marketplace.)*
+
+### 8. Self-Hosting
 
 OpenDocBot's source is public under a **fair-code license**, and it can be
 **self-hosted** on your own infrastructure. When you self-host, you operate the
@@ -58,9 +117,10 @@ server and any optional proxy functionality yourself. In that case:
 
 * You act as the data controller/processor for any traffic that passes through your own instance, including any `localStorage` data you store and any requests routed through the optional proxy.
 * If you enable SSO, session state and encrypted refresh tokens are kept on your server. You are responsible for storing them, for the encryption secret, and for the identity provider configuration.
+* If you enable managed configuration, any API keys you place there are served by your server to signed-in users; treat them as secrets.
 * We are not responsible for the operation, security, or privacy practices of self-hosted deployments, which are governed by your own policies and configuration.
 
-### 8. Your Rights (GDPR, CCPA & Similar Laws)
+### 9. Your Rights (GDPR, CCPA & Similar Laws)
 
 OpenDocBot does not collect, store, or process personal data or document content on its own servers. Accordingly:
 
@@ -68,10 +128,20 @@ OpenDocBot does not collect, store, or process personal data or document content
 * **Right to erasure:** You can delete all locally stored data at any time by clearing your browser/add-in cache in Microsoft Office.
 * **Questions or requests:** If you believe any personal data has been collected by us, contact us at `privacy@opendocbot.com` and we will investigate and resolve the matter promptly.
 
-### 9. Changes to This Policy
+### 10. Changes to This Policy
 
-We may update this Privacy Policy from time to time. When we do, the "Last Updated" date at the top of this page will be revised. Material changes will be announced on the project's official website and GitHub repository. Continued use of the add-in after changes take effect constitutes acceptance of the revised policy.
+We version this policy by effective date. Each version is published on this page
+and kept in the [change history](/privacy/changelog); superseded versions remain
+available as archived copies for historical reference.
 
-### 10. Contact
+We may update this Privacy Policy from time to time. When we do, the version and
+"Effective" date at the top of this page are revised, and material changes are
+announced on the project's official website and GitHub repository, and may be
+shown in the add-in before they take effect. Because the hosted add-in does not
+require an account, we cannot email every Marketplace user; commercial customers
+with a contract receive direct notice. Continued use of the add-in after changes
+take effect constitutes acceptance of the revised policy.
+
+### 11. Contact
 
 For any privacy-related questions, concerns, or requests, contact us at `privacy@opendocbot.com`.

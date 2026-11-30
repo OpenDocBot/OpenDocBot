@@ -33,6 +33,16 @@ All content is plain markdown in `docs/`:
 | `docs/skills.md` | Reusable procedures, scoped per Office app |
 | `docs/mcp.md` | MCP: external tools, auth, per-conversation enable |
 | `docs/troubleshooting.md` | Common problems and fixes |
+| `privacy.md` | Privacy Policy, versioned by effective date (frontmatter `version`/`effectiveDate`) |
+| `privacy/changelog.md` | Privacy Policy version history |
+| `privacy/archive/` | Superseded policy versions (noindex, excluded from search and sitemap) |
+| `terms.md` | Terms of Use |
+| `enterprise.md` | Commercial licensing and support |
+| `support.md` | Support contact |
+
+When you change `privacy.md`, freeze the previous text under
+`privacy/archive/<date>.md`, bump `version`/`effectiveDate`/`lastUpdated`, and add
+a row to `privacy/changelog.md`.
 
 Sidebar and nav live in `.vitepress/config.mts`; the terminal/hacky visual theme is in `.vitepress/theme/custom.css`.
 

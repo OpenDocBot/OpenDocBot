@@ -15,15 +15,24 @@ describe("chatSession", () => {
     expect(a).toMatch(UUID_RE);
   });
 
-  it("persists the id in localStorage", () => {
+  it("persists the id in localStorage under its own key", () => {
     const id = getSessionId();
-    expect(localStorage.getItem("opendocbot-session-id")).toBe(id);
+    expect(localStorage.getItem("opendocbot-chat-session-id")).toBe(id);
   });
 
   it("resetSessionId clears storage", () => {
     getSessionId();
     resetSessionId();
-    expect(localStorage.getItem("opendocbot-session-id")).toBeNull();
+    expect(localStorage.getItem("opendocbot-chat-session-id")).toBeNull();
+  });
+
+  it("resetSessionId leaves the SSO session id untouched", () => {
+    // The SSO flow stores its session under a different key (lib/auth.ts).
+    localStorage.setItem("opendocbot-session-id", "sso-sid");
+    getSessionId();
+    resetSessionId();
+    expect(localStorage.getItem("opendocbot-session-id")).toBe("sso-sid");
+    expect(localStorage.getItem("opendocbot-chat-session-id")).toBeNull();
   });
 
   it("resetSessionId regenerates a new id", () => {

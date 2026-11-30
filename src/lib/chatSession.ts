@@ -6,7 +6,10 @@
  * reloads, and regenerated when the user clears the conversation.
  */
 
-const SESSION_KEY = "opendocbot-session-id";
+// Distinct from the SSO session id (`opendocbot-session-id`, see lib/auth.ts):
+// clearing the conversation must never sign the user out of a self-hosted
+// instance, and the SSO id must never leak into `$SESSION_ID` custom headers.
+const SESSION_KEY = "opendocbot-chat-session-id";
 
 export function getSessionId(): string {
   try {

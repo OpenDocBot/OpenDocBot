@@ -77,6 +77,12 @@ Simple annual bands for teams that need a commercial license.
         <td>Unlimited</td>
       </tr>
       <tr>
+        <th scope="row">Invoice, PO &amp; vendor onboarding</th>
+        <td><span class="pricing-yes">✓</span></td>
+        <td><span class="pricing-yes">✓</span></td>
+        <td><span class="pricing-yes">✓</span></td>
+      </tr>
+      <tr>
         <th scope="row">Email support</th>
         <td><span class="pricing-yes">✓</span></td>
         <td><span class="pricing-yes">✓</span></td>
@@ -161,8 +167,10 @@ Email support is best-effort, with an average response time of 2 business days. 
 Yes. Custom branding is part of the Enterprise plan. It includes the right to replace the OpenDocBot branding with your own name and logo.
 :::
 
-::: details Do you offer a DPA?
-We can discuss data processing terms during the intro. Because the hosted add-in does not receive document content, prompts or API keys, the scope is limited. We do not publish a DPA template at this stage.
+::: details Do you offer a DPA, HIPAA BAA, or custom compliance documentation?
+Because the hosted add-in runs client-side and sends document content, selections and prompts directly from the user's device to the configured AI provider, OpenDocBot does not receive or process your document content. Any Data Processing Agreement (DPA) or HIPAA Business Associate Agreement (BAA) for document processing must be executed directly with your chosen AI provider (such as OpenAI, Anthropic, AWS or Microsoft).
+
+For internal compliance reviews on the free tier, our [Privacy Policy](/privacy) and public source code document the add-in's exact data flow, `localStorage` keys and third-party connections. Custom legal review, vendor onboarding questionnaires, signed compliance statements or tailored terms are available only under a commercial plan.
 :::
 
 ::: details We need audit logs, RBAC or an admin console. Can you help?
