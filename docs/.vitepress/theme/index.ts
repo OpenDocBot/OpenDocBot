@@ -7,6 +7,8 @@ import Tab from "./components/Tab.vue";
 import HeroDemo from "./components/demo/HeroDemo.vue";
 import TerminalDemo from "./components/demo/TerminalDemo.vue";
 import SelfHostDiagram from "./components/demo/SelfHostDiagram.vue";
+import ZeroProxyDiagram from "./components/demo/ZeroProxyDiagram.vue";
+import TokenCostCalculator from "./components/demo/TokenCostCalculator.vue";
 import LiteYouTube from "./components/LiteYouTube.vue";
 import "./custom.css";
 
@@ -20,6 +22,8 @@ export default {
     app.component("HeroDemo", HeroDemo);
     app.component("TerminalDemo", TerminalDemo);
     app.component("SelfHostDiagram", SelfHostDiagram);
+    app.component("ZeroProxyDiagram", ZeroProxyDiagram);
+    app.component("TokenCostCalculator", TokenCostCalculator);
   },
   Layout() {
     return h(DefaultTheme.Layout, null, {

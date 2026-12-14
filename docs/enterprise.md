@@ -125,6 +125,16 @@ Simple annual bands for teams that need a commercial license.
 <p class="pricing-note">All prices are billed annually and exclude VAT. AI usage is billed directly by your provider.</p>
 <p class="pricing-note">Using OpenDocBot with 30 people or fewer? The free tier includes the full product, self-hosting, SSO and managed configuration. See the <a href="/docs/license">license</a> for the exact terms.</p>
 
+## Compare with per-seat AI
+
+Estimate your annual cost against per-seat Office AI subscriptions. The calculator assumes typical document usage per person with prompt caching enabled.
+
+<div class="blog-demo">
+  <TokenCostCalculator currency="EUR" :max-seats="250" />
+</div>
+
+<p class="pricing-note">Estimates use illustrative list prices and raw API token rates. Actual token spend depends on the model and how much each person uses it.</p>
+
 **Founding customer offer:** 30% off the first year for the first 3 teams, in exchange for a case study. The case study is published only with your approval.
 
 ::: info Community grants

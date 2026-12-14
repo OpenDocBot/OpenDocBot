@@ -5,17 +5,38 @@
 ## Key Features
 - Zero-Proxy Architecture: Direct client-to-LLM communication without intermediary servers.
 - Privacy-First: No telemetry, no client tracking, local storage for API keys.
-- Multi-Model: Supports Ollama (local LLMs), OpenAI, DeepSeek, Anthropic, Gemini, OpenRouter, OpenCode, and other OpenAI-compatible endpoints.
+- Multi-Model: Supports Ollama (local LLMs), OpenAI, Anthropic, Gemini, DeepSeek, Amazon Bedrock, Microsoft Foundry, OpenRouter, OpenCode, and other OpenAI-compatible endpoints.
 - Suggestion Mode: Read-only review; the agent adds native Word/Excel comments proposing changes instead of editing content.
 - Skills: Reusable procedures scoped per Office app, following the open Agent Skills format (SKILL.md import/export).
 - MCP: Connect external tools through the Model Context Protocol (Streamable HTTP). No auth, API key/bearer, or OAuth. Enabled per conversation, approval-gated by Human in the Loop.
-- Sandboxed code execution: `execute_office_js` and `edit_slide_xml` run model-generated code in a restricted in-page sandbox with browser globals, common network and storage primitives, and host internals blocked.
+- Sandboxed code execution: Model-generated JavaScript and slide XML run in a restricted in-page sandbox with browser globals, common network and storage primitives, and host internals blocked.
+- Pricing: Free for up to 30 users, including self-hosting, SSO, and managed configuration. Commercial plans: EUR 5,000/year up to 100 users, EUR 10,000/year up to 250 users, Enterprise from EUR 20,000/year.
 
 ## Documentation & Links
 - Website: https://opendocbot.com
-- Documentation: https://opendocbot.com/docs
+- Documentation: https://opendocbot.com/docs/quickstart
 - Enterprise: https://opendocbot.com/enterprise
 - Install (Microsoft Marketplace): https://marketplace.microsoft.com/en-us/product/WA200012650?tab=Overview
+
+## Blog
+- Blog index: https://opendocbot.com/blog/
+- RSS feed: https://opendocbot.com/feed.xml
+- [GPT for Word Retired on December 11, 2026: What to Use Instead](https://opendocbot.com/blog/gpt-for-word-is-retiring-alternatives): comparison of replacement options for Word, Excel, and PowerPoint.
+- [Switching from GPT for Word to OpenDocBot: A 5-Minute Migration Guide](https://opendocbot.com/blog/migrating-from-gpt-for-word-to-opendocbot): feature mapping and installation steps.
+- [Claude for Word vs OpenDocBot: Two Ways to Run Anthropic Models in Office](https://opendocbot.com/blog/claude-for-word-vs-opendocbot): Claude subscription add-in compared with Anthropic API or Bedrock via OpenDocBot.
+- [ChatGPT for Word vs OpenDocBot: Account Subscription vs Your Own API Key](https://opendocbot.com/blog/chatgpt-for-word-vs-opendocbot): ChatGPT add-in compared with BYOK OpenDocBot.
+- [Bring-Your-Own-Key (BYOK) AI Add-ins for Microsoft Word in 2026](https://opendocbot.com/blog/byok-word-add-ins-compared-2026): comparison of BYOK Office add-ins.
+- [Microsoft 365 Copilot vs a BYOK Office Agent: The Real Cost for 10 to 250 Users](https://opendocbot.com/blog/microsoft-365-copilot-vs-byok-office-agent): seat pricing compared with token-based BYOK costs.
+- [Using AI in Microsoft Word Under a HIPAA BAA: Why Client-Side Architecture Matters](https://opendocbot.com/blog/hipaa-compliant-ai-in-microsoft-word-with-openai-baa): data flows and provider BAA considerations.
+- [GDPR and EU Data Residency for Microsoft Office AI: Four Architectures Compared](https://opendocbot.com/blog/gdpr-and-eu-data-residency-for-office-ai): data residency options for EU teams.
+- [Self-Hosting OpenDocBot for Microsoft 365](https://opendocbot.com/blog/selfhosting-opendocbot): self-hosting walkthrough.
+- [Rolling Out a Shared AI Add-in to 30 Users for Free with Microsoft Entra ID SSO](https://opendocbot.com/blog/deploy-office-ai-with-entra-id-sso-and-managed-config): SSO and managed configuration deployment.
+- [What Does AI in Word and Excel Actually Cost When You Pay Per Token?](https://opendocbot.com/blog/real-cost-of-byok-ai-in-microsoft-office): token cost benchmarks for common Office tasks.
+- [Extracting Tables and Text from Scanned PDFs into Word and Excel Without Cloud OCR](https://opendocbot.com/blog/local-ocr-for-scanned-pdfs-in-office): local Tesseract OCR workflow.
+- [Turning Your Saved Prompts into Reusable Office Agent Skills (SKILL.md)](https://opendocbot.com/blog/convert-gpt-for-word-prompts-to-agent-skills): reusable Skills examples and migration tips.
+- [Connecting GitHub, Linear, and Notion to Word, Excel, and PowerPoint with MCP](https://opendocbot.com/blog/connect-github-notion-and-linear-to-office-via-mcp): MCP setup and approval workflow.
+- [How to Review a Contract in Microsoft Word Using AI Suggestion Mode](https://opendocbot.com/blog/review-and-redline-contracts-in-word-with-suggestion-mode): read-only review with native Word comments.
+- [Auditing PowerPoint Decks for Overlapping Shapes, Z-Order Bugs, and Contrast Issues](https://opendocbot.com/blog/fix-powerpoint-layout-overlap-and-contrast-automatically): automated slide layout and accessibility checks.
 
 ## Legal
 - Privacy Policy: https://opendocbot.com/privacy

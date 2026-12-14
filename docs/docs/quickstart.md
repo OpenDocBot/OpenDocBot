@@ -72,3 +72,7 @@ also covers the team features you get when you self-host:
 - [Skills](/docs/skills): reusable procedures scoped per Office app
 - [MCP](/docs/mcp): connect external tools to the chat
 - [Self-hosting](/docs/selfhosting): Docker, the proxy, production manifests
+- [GPT for Word retirement alternatives](/blog/gpt-for-word-is-retiring-alternatives): compare replacement options
+- [Migrate from GPT for Word](/blog/migrating-from-gpt-for-word-to-opendocbot): 5-minute migration guide
+- [BYOK Word add-ins compared](/blog/byok-word-add-ins-compared-2026): 2026 comparison
+- [Blog](/blog/): all guides, benchmarks, and compliance articles

@@ -1,13 +1,117 @@
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitepress";
 
 // GitHub Pages project sites are served under `/<repo>/`. The deploy workflow
 // sets VITEPRESS_BASE from the repo name; local preview uses the root path.
 const base = process.env.VITEPRESS_BASE || "/";
+const siteUrl = "https://opendocbot.com";
+const blogDir = fileURLToPath(new URL("../blog", import.meta.url));
+
+function readFrontmatter(source: string) {
+  return source.match(/^---\s*\n([\s\S]*?)\n---/)?.[1] ?? "";
+}
+
+function readFrontmatterValue(frontmatter: string, key: string) {
+  const match = frontmatter.match(
+    new RegExp(`^${key}:\\s*(?:"([^"]*)"|'([^']*)'|(.+?))\\s*$`, "m"),
+  );
+  return (match?.[1] ?? match?.[2] ?? match?.[3] ?? "").trim();
+}
+
+function readBlogEntries() {
+  return fs
+    .readdirSync(blogDir)
+    .filter((file) => file.endsWith(".md") && file !== "index.md")
+    .map((file) => {
+      const frontmatter = readFrontmatter(
+        fs.readFileSync(`${blogDir}/${file}`, "utf8"),
+      );
+      const slug = file.replace(/\.md$/, "");
+      return {
+        title: readFrontmatterValue(frontmatter, "title"),
+        description: readFrontmatterValue(frontmatter, "description"),
+        date: readFrontmatterValue(frontmatter, "date"),
+        updated: readFrontmatterValue(frontmatter, "updated") || undefined,
+        path: `/blog/${slug}`,
+        url: `${siteUrl}/blog/${slug}`,
+      };
+    })
+    .filter((entry) => entry.title && entry.description && entry.date)
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+const blogEntries = readBlogEntries();
+const blogLastmod = new Map<string, string>();
+for (const entry of blogEntries) {
+  blogLastmod.set(entry.path, entry.updated ?? entry.date);
+}
+const latestBlogDate = blogEntries.reduce(
+  (latest, entry) => {
+    const candidate = entry.updated ?? entry.date;
+    return candidate > latest ? candidate : latest;
+  },
+  "",
+);
+if (latestBlogDate) {
+  blogLastmod.set("/blog/", latestBlogDate);
+}
+
+function escapeXml(value: string) {
+  return value.replace(/[<>&'"]/g, (character) => {
+    switch (character) {
+      case "<":
+        return "&lt;";
+      case ">":
+        return "&gt;";
+      case "&":
+        return "&amp;";
+      case "'":
+        return "&apos;";
+      default:
+        return "&quot;";
+    }
+  });
+}
+
+function toRfc822(date: string) {
+  return new Date(`${date}T00:00:00Z`).toUTCString();
+}
+
+function writeFeed(outDir: string) {
+  const latest = latestBlogDate || new Date().toISOString().slice(0, 10);
+  const items = blogEntries
+    .map(
+      (entry) => `    <item>
+      <title>${escapeXml(entry.title)}</title>
+      <link>${escapeXml(entry.url)}</link>
+      <guid isPermaLink="true">${escapeXml(entry.url)}</guid>
+      <pubDate>${toRfc822(entry.date)}</pubDate>
+      <description>${escapeXml(entry.description)}</description>
+    </item>`,
+    )
+    .join("\n");
+  const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>OpenDocBot Blog</title>
+    <link>${siteUrl}/blog/</link>
+    <atom:link href="${siteUrl}/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Practical guides, compliance deep-dives, migration runbooks, and workflow benchmarks for agentic AI in Microsoft Word, Excel, and PowerPoint.</description>
+    <language>en-US</language>
+    <lastBuildDate>${toRfc822(latest)}</lastBuildDate>
+${items}
+  </channel>
+</rss>
+`;
+  fs.writeFileSync(`${outDir}/feed.xml`, feed);
+}
 
 const sitemapPriorities: Record<string, number> = {
   "/": 1,
   "/enterprise": 0.9,
   "/docs/quickstart": 0.9,
+  "/blog/": 0.8,
   "/docs/compatibility": 0.8,
   "/docs/configuration": 0.8,
   "/docs/providers/": 0.8,
@@ -32,7 +136,7 @@ export default defineConfig({
   cleanUrls: true,
   srcExclude: ["README.md"],
   sitemap: {
-    hostname: "https://opendocbot.com",
+    hostname: siteUrl,
     transformItems(items) {
       return items
         .filter((item) => {
@@ -45,11 +149,15 @@ export default defineConfig({
         })
         .map((item) => {
           const path = sitemapPath(item.url);
+          const lastmod = blogLastmod.get(path);
           return {
             ...item,
             priority:
               sitemapPriorities[path] ??
-              (path.startsWith("/docs/providers/") ? 0.7 : 0.6),
+              (path.startsWith("/docs/providers/") || path.startsWith("/blog/")
+                ? 0.7
+                : 0.6),
+            ...(lastmod ? { lastmod } : {}),
           };
         });
     },
@@ -58,6 +166,15 @@ export default defineConfig({
   appearance: "force-dark",
   head: [
     ["link", { rel: "icon", href: `${base}favicon.svg` }],
+    [
+      "link",
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: "OpenDocBot Blog",
+        href: `${base}feed.xml`,
+      },
+    ],
     ["meta", { name: "theme-color", content: "#0f0f0f" }],
     ["meta", { name: "robots", content: "index, follow" }],
   ],
@@ -70,7 +187,7 @@ export default defineConfig({
       rel.replace(/\.md$/, "").replace(/(^|\/)index$/, "$1")
     ).replace(/\/{2,}/g, "/");
 
-    const host = "https://opendocbot.com";
+    const host = siteUrl;
     const url = `${host}${path}`;
     const frontmatter = pageData.frontmatter ?? {};
     const imagePath =
@@ -109,10 +226,18 @@ export default defineConfig({
     if (isBlogPost) {
       const published =
         typeof frontmatter.date === "string" ? frontmatter.date : undefined;
+      const updated =
+        typeof frontmatter.updated === "string" ? frontmatter.updated : published;
 
       if (published) {
         head.push(["meta", { property: "article:published_time", content: published }]);
         head.push(["meta", { property: "article:author", content: "OpenDocBot" }]);
+      }
+      if (updated && updated !== published) {
+        head.push([
+          "meta",
+          { property: "article:modified_time", content: updated },
+        ]);
       }
 
       const jsonLd: Record<string, unknown> = {
@@ -122,6 +247,12 @@ export default defineConfig({
         description,
         image,
         url,
+        inLanguage: "en-US",
+        isPartOf: {
+          "@type": "Blog",
+          name: "OpenDocBot Blog",
+          url: `${host}/blog/`,
+        },
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
         author: { "@type": "Organization", name: "OpenDocBot", url: host },
         publisher: {
@@ -134,13 +265,37 @@ export default defineConfig({
 
       if (published) {
         jsonLd.datePublished = published;
-        jsonLd.dateModified = published;
+        jsonLd.dateModified = updated ?? published;
       }
 
       head.push(["script", { type: "application/ld+json" }, JSON.stringify(jsonLd)]);
+
+      const breadcrumb = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${host}/` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: `${host}/blog/`,
+          },
+          { "@type": "ListItem", position: 3, name: title, item: url },
+        ],
+      };
+      head.push([
+        "script",
+        { type: "application/ld+json" },
+        JSON.stringify(breadcrumb),
+      ]);
     }
 
     return head;
+  },
+
+  buildEnd(siteConfig) {
+    writeFeed(siteConfig.outDir);
   },
 
   themeConfig: {
