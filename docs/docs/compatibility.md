@@ -1,5 +1,5 @@
 ---
-title: Compatibility
+title: "Compatibility: Microsoft 365, Word, Excel and PowerPoint"
 description: Office hosts and versions, provider feature matrix, and CORS / proxy notes for OpenDocBot.
 ---
 

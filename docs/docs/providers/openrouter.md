@@ -1,6 +1,6 @@
 ---
-title: OpenRouter
-description: Connect OpenDocBot to OpenRouter, including free models. Create an API key, pick the preset, choose a model.
+title: OpenRouter in Word, Excel and PowerPoint
+description: "Use any OpenRouter model in Office with your own API key: preset, key, model and how routing and providers work."
 ---
 
 # OpenRouter

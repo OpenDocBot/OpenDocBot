@@ -1,9 +1,11 @@
 ---
-title: Ollama
-description: Run local models with OpenDocBot via Ollama. No API key required and no data leaving your premises.
+title: "Ollama in Word, Excel and PowerPoint: local models, no API key"
+description: "Run Ollama models inside Word, Excel and PowerPoint. No API key, nothing leaves your machine, works offline."
 ---
 
 # Ollama
+
+How to connect OpenDocBot to a local Ollama model so the agent runs inside Word, Excel and PowerPoint without sending a request off your machine.
 
 Run a model locally with no API key and no data leaving your premises.
 

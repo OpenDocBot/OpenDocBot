@@ -1,6 +1,6 @@
 ---
-title: Custom (any provider)
-description: Configure any provider manually in OpenDocBot. Pick the protocol, point it at an endpoint, enable the proxy if needed.
+title: "Custom provider: any OpenAI-compatible endpoint in Office"
+description: "Point OpenDocBot at any OpenAI-compatible endpoint: base URL, model name, headers and what the browser allows."
 ---
 
 # Custom (any provider)

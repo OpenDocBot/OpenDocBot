@@ -1,5 +1,5 @@
 ---
-title: Quickstart
+title: "Quickstart: install OpenDocBot in Word, Excel and PowerPoint"
 description: Install OpenDocBot from the Microsoft Marketplace, connect your own AI provider, and use it in Word, Excel or PowerPoint.
 ---
 

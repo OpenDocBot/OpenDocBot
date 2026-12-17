@@ -1,6 +1,6 @@
 ---
-title: Providers
-description: Set up OpenAI, DeepSeek, Anthropic, Gemini, Ollama, OpenRouter, Amazon Bedrock, Microsoft Foundry, or any other provider (e.g. OpenCode) via the Custom preset in OpenDocBot.
+title: Supported AI providers
+description: "The providers OpenDocBot connects to: OpenAI, Anthropic, Gemini, DeepSeek, Bedrock, Foundry, Ollama, OpenRouter, OpenCode and any compatible endpoint."
 ---
 
 # Providers

@@ -1,6 +1,6 @@
 ---
-title: DeepSeek
-description: Connect OpenDocBot to DeepSeek. Create an API key, pick the preset, test the connection.
+title: DeepSeek in Word, Excel and PowerPoint
+description: "Use DeepSeek models in Office with your own API key: pick the preset, paste the key, test the connection and choose a model."
 ---
 
 # DeepSeek

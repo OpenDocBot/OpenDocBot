@@ -1,5 +1,5 @@
 ---
-title: Features
+title: "Features: what the agent does in Word, Excel and PowerPoint"
 description: Human-in-the-loop approval, prompt caching, reasoning effort, custom headers, follow-up questions, and more OpenDocBot capabilities.
 ---
 

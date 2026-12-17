@@ -1,6 +1,6 @@
 ---
-title: Microsoft Foundry
-description: Connect OpenDocBot to Microsoft Foundry (Azure AI). Deploy a model, copy the endpoint and key, pick the preset, enter the deployment name.
+title: Microsoft Foundry in Word, Excel and PowerPoint
+description: "Connect Microsoft Foundry to Office with a deployment name and API key: choose the preset, set the endpoint and the model."
 ---
 
 # Microsoft Foundry

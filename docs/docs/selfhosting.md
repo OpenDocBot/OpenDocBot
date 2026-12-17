@@ -1,6 +1,6 @@
 ---
-title: Self-hosting
-description: Run OpenDocBot on your own infrastructure with Docker, Node, or a static host. Includes SSO, managed configuration, HTTPS and add-in deployment.
+title: "Self-hosting OpenDocBot: Docker, Node, HTTPS and SSO"
+description: "Run OpenDocBot on your own server: guided setup script, Docker Compose, Node or a static host, TLS certificates, SSO and managed configuration."
 ---
 
 # Self-hosting

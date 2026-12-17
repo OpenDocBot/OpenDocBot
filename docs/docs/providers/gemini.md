@@ -1,6 +1,6 @@
 ---
-title: Google Gemini
-description: Connect OpenDocBot to Google Gemini. Create an API key, pick the preset, tune prompt caching.
+title: Google Gemini in Word, Excel and PowerPoint
+description: "Use Gemini in Office with your own Google AI Studio API key: pick the preset, paste the key and choose a model."
 ---
 
 # Google Gemini

@@ -130,7 +130,8 @@ function sitemapPath(url: string) {
 
 export default defineConfig({
   title: "OpenDocBot",
-  description: "Self-hostable AI assistant for Microsoft Office. Bring your own LLM.",
+  titleTemplate: ":title | OpenDocBot",
+  description: "AI add-in for Word, Excel and PowerPoint. Bring your own AI key.",
   lang: "en-US",
   base,
   cleanUrls: true,
@@ -179,6 +180,12 @@ export default defineConfig({
     ["meta", { name: "robots", content: "index, follow" }],
   ],
 
+  transformPageData(pageData) {
+    if (pageData.title?.includes("OpenDocBot")) {
+      pageData.titleTemplate = false;
+    }
+  },
+
   transformHead({ pageData }) {
     const rel = pageData.relativePath;
     if (!rel || rel === "404.md" || rel === "README.md") return;
@@ -196,11 +203,11 @@ export default defineConfig({
     const imageAlt =
       typeof frontmatter.ogImageAlt === "string"
         ? frontmatter.ogImageAlt
-        : "OpenDocBot - the trustable Office AI agent";
+        : "OpenDocBot: AI add-in for Word, Excel and PowerPoint";
     const isHome = rel === "index.md" || rel === "";
     const isBlogPost = rel.startsWith("blog/") && rel !== "blog/index.md";
     const title = isHome
-      ? "The Office AI agent you can actually trust"
+      ? "OpenDocBot: AI add-in for Word, Excel and PowerPoint"
       : pageData.title;
     const description = pageData.description;
 

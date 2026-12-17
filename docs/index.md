@@ -1,8 +1,8 @@
 ---
 layout: home
 
-title: "OpenDocBot: Privacy-First Office AI Add-in"
-description: Free the Office AI ecosystem. Bring your own LLM into Word, Excel and PowerPoint with OpenDocBot. Client-side, zero-proxy, no lock-in.
+title: "OpenDocBot: AI add-in for Word, Excel and PowerPoint"
+description: "AI add-in for Word, Excel and PowerPoint with your own API key: OpenAI, Claude, Gemini or local Ollama. Free up to 30 users, no per-seat fee."
 
 hero:
   text: The Office AI agent you can actually trust
@@ -57,6 +57,13 @@ OpenDocBot is 100% client-side. We do not operate intermediate servers, proxy yo
 
 ::: details Can I audit the source code?
 Yes. OpenDocBot is **source-available** under a fair-code license. The entire codebase is public on [GitHub](https://github.com/OpenDocBot/OpenDocBot) so you can audit, modify, and self-host it. See the [License Page](/docs/license) for usage terms.
+:::
+
+::: details Is OpenDocBot an AI agent for Microsoft Office?
+OpenDocBot is an AI agent for Word, Excel and PowerPoint. It connects to your own
+AI provider (OpenAI, Anthropic, Gemini, DeepSeek, Bedrock, Foundry, OpenRouter,
+Ollama or any OpenAI-compatible endpoint) and works inside the document you have
+open. It is free for individuals and teams of up to 30 users.
 :::
 
 <style>

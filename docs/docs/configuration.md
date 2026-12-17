@@ -1,5 +1,5 @@
 ---
-title: Configuration
+title: "Configuration: settings, models and approval"
 description: Every OpenDocBot setting explained. Presets, API keys, custom instructions, max iterations, prompt caching, reasoning, and the proxy option.
 ---
 

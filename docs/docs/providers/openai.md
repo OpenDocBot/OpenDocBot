@@ -1,6 +1,6 @@
 ---
-title: OpenAI
-description: Connect OpenDocBot to OpenAI. Create an API key, pick the preset, test the connection.
+title: OpenAI in Word, Excel and PowerPoint
+description: "Use OpenAI models in Office with your own API key: pick the preset, paste the key, test the connection and choose a model."
 ---
 
 # OpenAI

@@ -1,9 +1,11 @@
 ---
-title: Amazon Bedrock
-description: Connect OpenDocBot to Amazon Bedrock with a Bedrock API key. Enable model access, create a key, pick the preset, choose a model.
+title: Amazon Bedrock in Word, Excel and PowerPoint
+description: "Use Amazon Bedrock models in Office with a Bedrock API key: enable model access, create the key, pick the preset and choose a model."
 ---
 
 # Amazon Bedrock
+
+How to use Amazon Bedrock models inside Word, Excel and PowerPoint with a Bedrock API key, the OpenDocBot preset and an enabled model.
 
 OpenDocBot talks to Amazon Bedrock through the **Converse API** on
 `bedrock-runtime`, authenticated with a **Bedrock API key** (a bearer token). No

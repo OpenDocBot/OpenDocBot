@@ -1,9 +1,11 @@
 ---
-title: OpenCode
-description: Connect OpenDocBot to OpenCode (Zen or Go). Configure the protocol, endpoint, proxy and x-opencode-session header via the Custom preset.
+title: OpenCode in Word, Excel and PowerPoint
+description: "Connect OpenDocBot to OpenCode Zen or Go: protocol, endpoint, proxy and the x-opencode-session header, through the Custom preset."
 ---
 
 # OpenCode
+
+How to connect OpenDocBot to OpenCode Zen or Go on a self-hosted instance through the Custom preset, including the endpoint, protocol, proxy and session header.
 
 ::: danger Hosted add-in cannot use OpenCode
 If you installed OpenDocBot from Microsoft Marketplace, you are using the

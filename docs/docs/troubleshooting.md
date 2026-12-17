@@ -1,9 +1,11 @@
 ---
-title: Troubleshooting
-description: Common OpenDocBot problems and fixes. HTTPS, provider connection issues, CORS, and the proxy.
+title: "Troubleshooting: CORS, HTTPS and connection errors in Office"
+description: "Fixes for common OpenDocBot problems: provider connection errors, CORS and browser access, HTTPS and certificates, and the proxy."
 ---
 
 # Troubleshooting
+
+How to fix the most common OpenDocBot setup problems: provider connection errors, CORS and browser access, HTTPS certificates, and the proxy.
 
 ## The add-in won't load / "This add-in is not supported"
 
