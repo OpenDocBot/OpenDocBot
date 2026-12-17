@@ -3,6 +3,7 @@ title: "Using DeepSeek and OpenRouter in Word, Excel, and PowerPoint (Including 
 description: "How to connect DeepSeek and OpenRouter to Microsoft Word, Excel, and PowerPoint in OpenDocBot, filter for :free models, and lock inference to EU or US regions."
 pageClass: blog-post
 date: "2026-11-15"
+updated: "2026-12-17"
 sidebar: false
 outline: false
 prev: false
@@ -36,6 +37,8 @@ If you have an API key from `platform.deepseek.com`:
 2. Paste your API key, pick your model from the automatically fetched `/models` dropdown, and click **Test Connection** → **Apply**.
 3. **Automatic Prompt Caching:** DeepSeek caches repeated prompt prefixes automatically on its servers, so multi-turn agent loops in Word, Excel, and PowerPoint get cache hits with zero configuration.
 4. **Visible Reasoning:** When you use a reasoning-capable DeepSeek model, OpenDocBot streams the chain-of-thought into a collapsible **`> reasoning`** block at the top of each reply so you can inspect how the model analyzed your spreadsheet or contract before it called a tool.
+
+For Excel-specific workflows such as cleaning exports, formulas and workbook audits, see [DeepSeek Excel add-in](/blog/deepseek-excel-add-in).
 
 ## Option 2: Connecting OpenRouter (200+ models + `:free` tier)
 

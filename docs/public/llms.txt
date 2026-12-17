@@ -21,6 +21,13 @@
 ## Blog
 - Blog index: https://opendocbot.com/blog/
 - RSS feed: https://opendocbot.com/feed.xml
+- [DeepSeek Excel Add-in](https://opendocbot.com/blog/deepseek-excel-add-in): use DeepSeek in Excel with your own API key.
+- [Gemini Excel Add-in](https://opendocbot.com/blog/gemini-excel-add-in): use Google Gemini in Excel with a Google AI Studio API key.
+- [Claude for Excel vs OpenDocBot](https://opendocbot.com/blog/claude-for-excel-vs-opendocbot): compare Claude for Excel with using Claude via API key or Bedrock in OpenDocBot.
+- [ChatGPT in Excel](https://opendocbot.com/blog/chatgpt-in-excel): use OpenAI models in Excel with your own API key.
+- [Gemini in PowerPoint](https://opendocbot.com/blog/gemini-in-powerpoint): use Google Gemini in PowerPoint with your own API key.
+- [Claude for PowerPoint vs OpenDocBot](https://opendocbot.com/blog/claude-for-powerpoint-vs-opendocbot): compare Claude for PowerPoint with using Claude via API key or Bedrock in OpenDocBot.
+- [ChatGPT in PowerPoint](https://opendocbot.com/blog/chatgpt-in-powerpoint): use OpenAI models in PowerPoint with your own API key.
 - [GPT for Word Retired on December 11, 2026: What to Use Instead](https://opendocbot.com/blog/gpt-for-word-is-retiring-alternatives): comparison of replacement options for Word, Excel, and PowerPoint.
 - [Switching from GPT for Word to OpenDocBot: A 5-Minute Migration Guide](https://opendocbot.com/blog/migrating-from-gpt-for-word-to-opendocbot): feature mapping and installation steps.
 - [Claude for Word vs OpenDocBot: Two Ways to Run Anthropic Models in Office](https://opendocbot.com/blog/claude-for-word-vs-opendocbot): Claude subscription add-in compared with Anthropic API or Bedrock via OpenDocBot.

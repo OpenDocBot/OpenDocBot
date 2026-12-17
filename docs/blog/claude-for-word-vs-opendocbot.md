@@ -84,3 +84,5 @@ If you have a 15-person firm where 3 people use Claude heavily every day and 12 
 4. Click **Test Connection**, then **Apply**.
 
 See the [Anthropic Claude setup guide](/docs/providers/anthropic) and [Amazon Bedrock setup guide](/docs/providers/bedrock) for details.
+
+For spreadsheets and slides, see [Claude for Excel vs OpenDocBot](/blog/claude-for-excel-vs-opendocbot) and [Claude for PowerPoint vs OpenDocBot](/blog/claude-for-powerpoint-vs-opendocbot).

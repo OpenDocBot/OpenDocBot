@@ -91,4 +91,6 @@ ChatGPT for Word locks you to OpenAI. OpenDocBot lets you switch between all of 
 
 OpenDocBot is free for individuals and teams of up to 30 users.
 
+For spreadsheets and slides, see [ChatGPT in Excel](/blog/chatgpt-in-excel) and [ChatGPT in PowerPoint](/blog/chatgpt-in-powerpoint).
+
 [**Install OpenDocBot from the Microsoft Marketplace**](https://marketplace.microsoft.com/en-us/product/WA200012650?tab=Overview) · [Read the Quickstart](/docs/quickstart)

@@ -14,6 +14,48 @@ Practical guides, compliance architecture, migration runbooks, and benchmarks fo
 
 ---
 
+### [DeepSeek Excel Add-in: Use DeepSeek in Excel with Your Own API Key](/blog/deepseek-excel-add-in)
+
+December 17, 2026
+
+How to use DeepSeek inside Microsoft Excel with OpenDocBot and your own DeepSeek API key, including setup, formulas, cleanup and review controls.
+
+### [Gemini Excel Add-in: Use Gemini in Excel with Your Own API Key](/blog/gemini-excel-add-in)
+
+December 17, 2026
+
+How to use Google Gemini in Microsoft Excel with OpenDocBot and a Google AI Studio API key, including setup, formulas and review options.
+
+### [Claude for Excel vs OpenDocBot: Subscription vs Your Own API Key](/blog/claude-for-excel-vs-opendocbot)
+
+December 17, 2026
+
+Compare Anthropic's Claude for Excel add-in with using Claude through OpenDocBot and your own Anthropic API key, including setup and review controls.
+
+### [ChatGPT in Excel: Use Your Own OpenAI API Key with OpenDocBot](/blog/chatgpt-in-excel)
+
+December 17, 2026
+
+How to use OpenAI models in Microsoft Excel with OpenDocBot and a Platform API key, and how that differs from a ChatGPT subscription.
+
+### [Gemini in PowerPoint: Use Gemini with Your Own API Key](/blog/gemini-in-powerpoint)
+
+December 17, 2026
+
+How to use Google Gemini in Microsoft PowerPoint with OpenDocBot and your own Google AI Studio API key, including setup and slide review.
+
+### [Claude for PowerPoint vs OpenDocBot: Subscription vs Your Own API Key](/blog/claude-for-powerpoint-vs-opendocbot)
+
+December 17, 2026
+
+Compare Anthropic's Claude add-in for PowerPoint with using Claude through OpenDocBot and your own Anthropic or Bedrock API key.
+
+### [ChatGPT in PowerPoint: Use Your Own OpenAI API Key with OpenDocBot](/blog/chatgpt-in-powerpoint)
+
+December 17, 2026
+
+How to use OpenAI models in Microsoft PowerPoint with OpenDocBot and a Platform API key, and how that differs from a ChatGPT subscription.
+
 ### [GPT for Word Retired on December 11, 2026: What to Use Instead](/blog/gpt-for-word-is-retiring-alternatives)
 
 December 11, 2026
