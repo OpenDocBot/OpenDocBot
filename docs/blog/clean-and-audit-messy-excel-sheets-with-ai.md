@@ -97,6 +97,8 @@ Compare the milestone fee table in the attached SOW (.pdf) against the billing s
 
 The PDF is parsed locally in your browser (including local OCR if the PDF is a scan), and the agent compares every line item against your live Excel cells.
 
+For focused workflows, read [AI formula generator for Excel](/blog/ai-formula-generator-for-excel) and [Extracting tables from a PDF into Excel](/blog/extract-tables-from-pdf-into-excel). For pricing, see [Free AI add-in for Excel](/blog/free-ai-add-in-for-excel).
+
 ## Try it in Excel today
 
 OpenDocBot runs in Excel, Word, and PowerPoint from a single install, is free for up to 30 users, and lets you bring your own API key from OpenAI, Anthropic, Gemini, DeepSeek, Bedrock, Foundry, OpenRouter, or local Ollama.

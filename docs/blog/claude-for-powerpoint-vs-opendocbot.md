@@ -55,6 +55,10 @@ Suggestion Mode is available in Word and Excel. It is not available in PowerPoin
 3. Open **Settings**, select **Anthropic Claude**, paste the key and choose a model.
 4. Click **Test Connection**, then **Apply**.
 
+<div class="blog-demo">
+  <LiteYouTube id="4FMEw00J9_w" title="OpenDocBot Connecting Anthropic Claude" />
+</div>
+
 For AWS, select the **Amazon Bedrock** preset and enter your Bedrock API key and region. Prompt caching can be adjusted in **Settings > Advanced** with the `5m` or `1h` cache TTL option. See the [Anthropic setup guide](/docs/providers/anthropic) and the [quickstart](/docs/quickstart).
 
 ## Privacy, hosting and cost

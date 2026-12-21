@@ -14,6 +14,84 @@ Practical guides, compliance architecture, migration runbooks, and benchmarks fo
 
 ---
 
+### [Gemini in Word: Use Your Own Google API Key](/blog/gemini-in-word)
+
+December 21, 2026
+
+How to use Google Gemini in Microsoft Word with OpenDocBot and a Google AI Studio API key, including setup and review controls.
+
+### [DeepSeek in PowerPoint: Generate Slides with Your Key](/blog/deepseek-in-powerpoint)
+
+December 21, 2026
+
+How to use DeepSeek models in Microsoft PowerPoint with OpenDocBot and your own DeepSeek API key, including setup and slide review.
+
+### [DeepSeek in Word: Draft and Edit with Your Own API Key](/blog/deepseek-in-word)
+
+December 21, 2026
+
+How to use DeepSeek models in Microsoft Word with OpenDocBot and your own DeepSeek API key, including setup and review controls.
+
+### [Ollama in Excel: Run Local Models](/blog/ollama-in-excel)
+
+December 21, 2026
+
+How to connect OpenDocBot to Ollama in Microsoft Excel, configure the endpoint and use local models with approval controls.
+
+### [OpenCode in Word, Excel and PowerPoint](/blog/opencode-in-office)
+
+December 21, 2026
+
+How to connect OpenCode Zen or Go to Word, Excel and PowerPoint through OpenDocBot's Custom preset on a self-hosted instance.
+
+### [Custom OpenAI-Compatible Endpoint in Office](/blog/custom-openai-compatible-endpoint-in-office)
+
+December 21, 2026
+
+How to connect any OpenAI-compatible, Anthropic or Gemini endpoint to Microsoft Office through OpenDocBot's Custom preset.
+
+### [Free AI Add-in for Word: What Is Actually Free](/blog/free-ai-add-in-for-word)
+
+December 21, 2026
+
+How to use OpenDocBot in Microsoft Word for free up to 30 users, what provider API keys cost and where local models fit.
+
+### [Free AI Add-in for Excel: What Is Actually Free](/blog/free-ai-add-in-for-excel)
+
+December 21, 2026
+
+How to use OpenDocBot in Microsoft Excel for free up to 30 users, what provider API keys cost and where local Ollama fits.
+
+### [Free AI Add-in for PowerPoint: What Is Actually Free](/blog/free-ai-add-in-for-powerpoint)
+
+December 21, 2026
+
+How to use OpenDocBot in Microsoft PowerPoint for free up to 30 users, what provider API keys cost and where local models fit.
+
+### [AI Formula Generator for Excel: Build Native Formulas](/blog/ai-formula-generator-for-excel)
+
+December 21, 2026
+
+How to use OpenDocBot as an AI formula generator inside Microsoft Excel, with native formulas, review controls and prompts that work.
+
+### [How to Summarize a Word Document with AI](/blog/summarize-word-document-with-ai)
+
+December 21, 2026
+
+How to summarize a Word document with OpenDocBot, including attached PDFs, review controls, privacy limits and practical prompts.
+
+### [Translate a Word Document with AI, Keep Formatting](/blog/translate-word-document-with-ai)
+
+December 21, 2026
+
+How to translate a Word document in place with OpenDocBot, keep styles and lists, review changes and avoid common translation mistakes.
+
+### [Extract Tables from a PDF into Excel with AI](/blog/extract-tables-from-pdf-into-excel)
+
+December 21, 2026
+
+How to extract table data from digital or scanned PDFs into Microsoft Excel with OpenDocBot, local OCR and approval controls.
+
 ### [DeepSeek Excel Add-in: Use DeepSeek in Excel with Your Own API Key](/blog/deepseek-excel-add-in)
 
 December 17, 2026

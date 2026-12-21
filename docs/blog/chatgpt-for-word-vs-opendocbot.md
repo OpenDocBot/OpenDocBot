@@ -38,6 +38,10 @@ Here is a side-by-side technical comparison of **ChatGPT for Word** and **OpenDo
   <HeroDemo initial="word" :show-tabs="false" />
 </div>
 
+<div class="blog-demo">
+  <LiteYouTube id="EDmvTnUjdJk" title="OpenDocBot Connecting OpenAI" />
+</div>
+
 ## 5 differences that matter in daily work
 
 ### 1. API organization keys vs ChatGPT consumer logins

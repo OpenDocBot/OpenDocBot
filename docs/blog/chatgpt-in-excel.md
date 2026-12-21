@@ -48,6 +48,10 @@ With **Human in the Loop** enabled, every proposed write or format change pauses
 3. Open **Settings**, select the **OpenAI** preset, paste the key and choose a model.
 4. Click **Test Connection**, then **Apply**.
 
+<div class="blog-demo">
+  <LiteYouTube id="EDmvTnUjdJk" title="OpenDocBot Connecting OpenAI" />
+</div>
+
 In **Settings > Advanced**, response storage defaults to **Do not store** for the OpenAI preset. You can change it if your account requires a different setting. See the [OpenAI setup guide](/docs/providers/openai) and the [quickstart](/docs/quickstart).
 
 ## How it compares with the official ChatGPT add-in

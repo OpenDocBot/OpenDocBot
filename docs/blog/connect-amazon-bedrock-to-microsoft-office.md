@@ -44,6 +44,10 @@ Historically, connecting a client-side Microsoft Office add-in to AWS Bedrock wa
 5. Open the **Model** dropdown. OpenDocBot queries Bedrock's `ListFoundationModels` and `ListInferenceProfiles` endpoints and displays only `ACTIVE`, text-output, Converse-capable models and inference profiles (such as `eu.anthropic.claude-sonnet-4-6` or `nvidia.nemotron-super-3-120b`).
 6. Click **Test Connection**, then **Apply**.
 
+<div class="blog-demo">
+  <LiteYouTube id="7X5c-64qp7A" title="OpenDocBot Connecting Amazon Bedrock" />
+</div>
+
 ## How prompt caching works on Amazon Bedrock
 
 OpenDocBot's `BedrockProvider` handles prompt caching automatically:

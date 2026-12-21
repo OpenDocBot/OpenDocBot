@@ -38,7 +38,11 @@ If you have an API key from `platform.deepseek.com`:
 3. **Automatic Prompt Caching:** DeepSeek caches repeated prompt prefixes automatically on its servers, so multi-turn agent loops in Word, Excel, and PowerPoint get cache hits with zero configuration.
 4. **Visible Reasoning:** When you use a reasoning-capable DeepSeek model, OpenDocBot streams the chain-of-thought into a collapsible **`> reasoning`** block at the top of each reply so you can inspect how the model analyzed your spreadsheet or contract before it called a tool.
 
-For Excel-specific workflows such as cleaning exports, formulas and workbook audits, see [DeepSeek Excel add-in](/blog/deepseek-excel-add-in).
+<div class="blog-demo">
+  <LiteYouTube id="oSsI0OGp7-w" title="OpenDocBot Connecting DeepSeek" />
+</div>
+
+For app-specific workflows, see [DeepSeek Excel add-in](/blog/deepseek-excel-add-in), [DeepSeek in Word](/blog/deepseek-in-word) and [DeepSeek in PowerPoint](/blog/deepseek-in-powerpoint). For a provider without a preset, read [OpenCode in Microsoft Office](/blog/opencode-in-office) and [Use a custom endpoint in Office](/blog/custom-openai-compatible-endpoint-in-office).
 
 ## Option 2: Connecting OpenRouter (200+ models + `:free` tier)
 
@@ -49,6 +53,10 @@ If you want to test OpenDocBot in Word, Excel, and PowerPoint without spending a
 3. Paste your key. OpenDocBot fetches the live model catalog from OpenRouter.
 4. **Zero-cost testing with `:free` models:** Tick the **Free models only** checkbox right above the Model dropdown. The list filters down to models ending in `:free` so you can test document summarization, table extraction, and slide building at **$0.00**.
 5. When you are ready for heavy production work, untick **Free models only** and pick any model in the catalog (`anthropic/claude-sonnet-4-6`, `openai/gpt-5.6-sol`, `google/gemini-3.5-pro`, `deepseek/deepseek-v4`, etc.).
+
+<div class="blog-demo">
+  <LiteYouTube id="rFmtoiN6VjM" title="OpenDocBot Connecting OpenRouter" />
+</div>
 
 ## Sovereign AI on OpenRouter: locking inference to the `EU` or `US`
 

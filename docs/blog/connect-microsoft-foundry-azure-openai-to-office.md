@@ -49,6 +49,10 @@ OpenDocBot includes a dedicated **Microsoft Foundry** preset that normalizes wha
 5. In the **Model** field, type your exact **deployment name** (not the generic base model name, unless they are identical).
 6. Click **Test Connection**, then **Apply**.
 
+<div class="blog-demo">
+  <LiteYouTube id="sWb9lHCYnkY" title="OpenDocBot Connecting Microsoft Foundry" />
+</div>
+
 ::: tip What if my Foundry model only supports `/chat/completions`?
 By default, OpenDocBot uses the Responses API (`/openai/v1/responses`). If you deployed a non-OpenAI model in Foundry that only exposes `/chat/completions`, open **Settings → Advanced** and enable **Use old /chat/completions endpoint**.
 :::

@@ -21,6 +21,19 @@
 ## Blog
 - Blog index: https://opendocbot.com/blog/
 - RSS feed: https://opendocbot.com/feed.xml
+- [Gemini in Word: Use Your Own Google API Key](https://opendocbot.com/blog/gemini-in-word): use Google Gemini in Word with a Google AI Studio API key.
+- [DeepSeek in PowerPoint: Generate Slides with Your Key](https://opendocbot.com/blog/deepseek-in-powerpoint): generate and edit slides with DeepSeek and your own API key.
+- [DeepSeek in Word: Draft and Edit with Your Own API Key](https://opendocbot.com/blog/deepseek-in-word): draft, edit and review documents with DeepSeek in Word.
+- [Ollama in Excel: Run Local Models](https://opendocbot.com/blog/ollama-in-excel): connect Excel to local models with Ollama.
+- [OpenCode in Word, Excel and PowerPoint](https://opendocbot.com/blog/opencode-in-office): connect OpenCode Zen or Go on a self-hosted instance.
+- [Custom OpenAI-Compatible Endpoint in Office](https://opendocbot.com/blog/custom-openai-compatible-endpoint-in-office): configure any OpenAI-compatible, Anthropic or Gemini endpoint manually.
+- [Free AI Add-in for Word: What Is Actually Free](https://opendocbot.com/blog/free-ai-add-in-for-word): what is free and what provider API keys cost in Word.
+- [Free AI Add-in for Excel: What Is Actually Free](https://opendocbot.com/blog/free-ai-add-in-for-excel): what is free and what provider API keys cost in Excel.
+- [Free AI Add-in for PowerPoint: What Is Actually Free](https://opendocbot.com/blog/free-ai-add-in-for-powerpoint): what is free and what provider API keys cost in PowerPoint.
+- [AI Formula Generator for Excel: Build Native Formulas](https://opendocbot.com/blog/ai-formula-generator-for-excel): build native Excel formulas with an in-workbook agent.
+- [How to Summarize a Word Document with AI](https://opendocbot.com/blog/summarize-word-document-with-ai): summarize Word documents and attached files with review controls.
+- [Translate a Word Document with AI, Keep Formatting](https://opendocbot.com/blog/translate-word-document-with-ai): translate in place while preserving styles and lists.
+- [Extract Tables from a PDF into Excel with AI](https://opendocbot.com/blog/extract-tables-from-pdf-into-excel): extract digital and scanned PDF tables with local OCR.
 - [DeepSeek Excel Add-in](https://opendocbot.com/blog/deepseek-excel-add-in): use DeepSeek in Excel with your own API key.
 - [Gemini Excel Add-in](https://opendocbot.com/blog/gemini-excel-add-in): use Google Gemini in Excel with a Google AI Studio API key.
 - [Claude for Excel vs OpenDocBot](https://opendocbot.com/blog/claude-for-excel-vs-opendocbot): compare Claude for Excel with using Claude via API key or Bedrock in OpenDocBot.

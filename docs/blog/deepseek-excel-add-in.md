@@ -48,6 +48,10 @@ Audit the formulas in this workbook for hardcoded values and broken ranges. Leav
 3. Open OpenDocBot **Settings**, select the **DeepSeek** preset, paste the key and choose a model.
 4. Click **Test Connection**, then **Apply**.
 
+<div class="blog-demo">
+  <LiteYouTube id="oSsI0OGp7-w" title="OpenDocBot Connecting DeepSeek" />
+</div>
+
 DeepSeek handles prompt caching automatically, so no extra cache setting is needed. The full provider notes are in the [DeepSeek setup guide](/docs/providers/deepseek) and the [quickstart](/docs/quickstart) covers the first-run flow.
 
 ## Review changes before they run
@@ -65,7 +69,7 @@ OpenDocBot runs client-side in the Office task pane. It does not include telemet
 
 OpenDocBot is free for individuals and teams of up to 30 users. DeepSeek bills API usage on your own account, and OpenDocBot charges no per-seat fee. Self-hosting is available for teams that need their own domain, SSO and managed configuration. See the [license page](/docs/license) and [self-hosting guide](/docs/selfhosting).
 
-For the wider setup with DeepSeek and OpenRouter, see [Using DeepSeek and OpenRouter in Word, Excel and PowerPoint](/blog/use-deepseek-and-openrouter-in-microsoft-office). For spreadsheet workflows, read [Cleaning messy Excel exports and auditing formulas](/blog/clean-and-audit-messy-excel-sheets-with-ai).
+For the wider setup with DeepSeek and OpenRouter, see [Using DeepSeek and OpenRouter in Word, Excel and PowerPoint](/blog/use-deepseek-and-openrouter-in-microsoft-office). For Word and slides, read [DeepSeek in Word](/blog/deepseek-in-word) and [DeepSeek in PowerPoint](/blog/deepseek-in-powerpoint). For spreadsheet workflows, read [Cleaning messy Excel exports and auditing formulas](/blog/clean-and-audit-messy-excel-sheets-with-ai) and [AI formula generator for Excel](/blog/ai-formula-generator-for-excel).
 
 ## FAQ
 

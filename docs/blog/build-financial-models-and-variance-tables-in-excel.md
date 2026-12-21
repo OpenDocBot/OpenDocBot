@@ -71,4 +71,6 @@ Because the agent reads both the summary formula outputs and the underlying vend
 
 If you run the same monthly close or client reporting pack every four weeks, save the procedure as an Excel-scoped **Skill** (`+` next to the chat input → **Skills** → tick **Excel**). Next month, open the new export, type `/monthly-variance`, and get the exact same table layout, number formats, and `SUMIFS` structure in one turn.
 
+For a focused formula workflow, read [AI formula generator for Excel](/blog/ai-formula-generator-for-excel).
+
 [**Install OpenDocBot from the Microsoft Marketplace**](https://marketplace.microsoft.com/en-us/product/WA200012650?tab=Overview) · [Read the Excel tools overview](/docs/features#tool-calling-per-host)

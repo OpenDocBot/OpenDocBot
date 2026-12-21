@@ -88,6 +88,8 @@ Open any house-styled `.docx` template in Microsoft Word, highlight a numbered s
 Shorten the selected section by 30% and switch passive sentences to active voice. Keep every defined term in bold and preserve the existing paragraph styles and numbering.
 ```
 
+For related workflows, read [Summarizing a Word document with AI](/blog/summarize-word-document-with-ai) and [Translating a Word document with AI](/blog/translate-word-document-with-ai). For pricing, see [Free AI add-in for Word](/blog/free-ai-add-in-for-word).
+
 OpenDocBot is free for up to 30 users and works with your own OpenAI, Anthropic, Gemini, DeepSeek, Bedrock, Foundry, OpenRouter, or local Ollama models.
 
 [**Install OpenDocBot from the Microsoft Marketplace**](https://marketplace.microsoft.com/en-us/product/WA200012650?tab=Overview) · [Read the Word Features guide](/docs/features#word--excel-specifics)

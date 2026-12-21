@@ -51,6 +51,10 @@ Check every slide for overlapping text, shapes that extend past the canvas and l
 3. Open **Settings**, select the **Google Gemini** preset, paste the key and choose a Gemini model.
 4. Click **Test Connection**, then **Apply**.
 
+<div class="blog-demo">
+  <LiteYouTube id="FZs6R7xsvA8" title="OpenDocBot Connecting Google Gemini" />
+</div>
+
 Prompt caching can be adjusted in **Settings > Advanced**. See the [Gemini setup guide](/docs/providers/gemini) and the [quickstart](/docs/quickstart).
 
 ## Review changes in PowerPoint
@@ -65,7 +69,7 @@ Copilot runs inside Microsoft 365 under your Microsoft plan and uses Microsoft-s
 
 OpenDocBot does not include telemetry and does not require an OpenDocBot account. It is free for individuals and teams of up to 30 users, and it can be self-hosted with SSO and managed configuration. Google's terms cover API usage and data handling for your key. See the [license page](/docs/license) and the [features page](/docs/features).
 
-For Excel, read [Gemini Excel add-in](/blog/gemini-excel-add-in). For report-to-deck workflows, see [Turning a Word report into a PowerPoint deck](/blog/turn-word-reports-into-powerpoint-decks) and [Auditing PowerPoint layouts](/blog/fix-powerpoint-layout-overlap-and-contrast-automatically).
+For Excel and Word, read [Gemini Excel add-in](/blog/gemini-excel-add-in) and [Gemini in Word](/blog/gemini-in-word). For report-to-deck workflows, see [Turning a Word report into a PowerPoint deck](/blog/turn-word-reports-into-powerpoint-decks) and [Auditing PowerPoint layouts](/blog/fix-powerpoint-layout-overlap-and-contrast-automatically). For pricing, see [Free AI add-in for PowerPoint](/blog/free-ai-add-in-for-powerpoint).
 
 ## FAQ
 

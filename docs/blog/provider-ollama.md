@@ -1,5 +1,5 @@
 ---
-title: " OpenDocBot + Ollama: A fully private Office agent"
+title: "OpenDocBot + Ollama: A fully private Office agent"
 description: "Connect OpenDocBot to a local Ollama model and get a private agent in Word, Excel and PowerPoint, without your documents leaving your PC."
 pageClass: blog-post
 date: "2026-11-06"
@@ -85,6 +85,12 @@ If the server requires a key, set through `OLLAMA_API_KEY`, the Ollama preset do
 2. Run a short prompt on an open document. The response is inserted in the document.
 3. Stop Ollama and click **Test Connection** again. The test fails. This confirms that the add-in uses the endpoint you configured and not another provider.
 
+<div class="blog-demo">
+  <LiteYouTube id="hkTQNekzxUE" title="How to connect OpenDocBot to an AI provider" />
+</div>
+
+This general walkthrough shows the Settings flow. For Ollama, choose the **Ollama** preset and enter the model name instead of a cloud provider key. For an Excel-specific walkthrough, read [Ollama in Excel](/blog/ollama-in-excel).
+
 ## Troubleshoot
 
 **The request is rejected.** Some versions of Ollama do not implement the Responses API. Open **Settings → Advanced**, enable **Use old /chat/completions endpoint** and test the connection again.
@@ -95,6 +101,7 @@ If the server requires a key, set through `OLLAMA_API_KEY`, the Ollama preset do
 
 ## What's next
 
+- [Ollama in Excel](/blog/ollama-in-excel) for a spreadsheet-focused setup and `OLLAMA_ORIGINS` examples.
 - [Configuration](https://opendocbot.com/docs/configuration) for endpoint defaults and per-user settings.
 - [Troubleshooting](https://opendocbot.com/docs/troubleshooting) for connection errors that are not specific to Ollama.
 - [Self-hosting](https://opendocbot.com/docs/selfhosting) to serve the add-in from your own infrastructure.

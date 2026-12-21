@@ -87,4 +87,6 @@ In addition to digital and scanned `.pdf` files, you can drop any of the followi
 
 To protect your document against indirect prompt injection, OpenDocBot explicitly marks attached file contents as untrusted data rather than system instructions when assembling the prompt.
 
+For a focused table-import workflow, read [Extracting tables from a PDF into Excel](/blog/extract-tables-from-pdf-into-excel).
+
 [**Install OpenDocBot from the Microsoft Marketplace**](https://marketplace.microsoft.com/en-us/product/WA200012650?tab=Overview) · [Read the File Attachments & OCR documentation](/docs/features#file-attachments)

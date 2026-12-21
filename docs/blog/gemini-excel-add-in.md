@@ -38,6 +38,10 @@ The agent works in steps and can pause before changing the sheet. That matters i
 3. Open **Settings**, choose the **Google Gemini** preset, paste the key and pick a Gemini model.
 4. Click **Test Connection**, then **Apply**.
 
+<div class="blog-demo">
+  <LiteYouTube id="FZs6R7xsvA8" title="OpenDocBot Connecting Google Gemini" />
+</div>
+
 Gemini models are loaded from the provider model list. Prompt caching can be adjusted in **Settings > Advanced** if you want to change the context cache rebuild size. See the [Gemini setup guide](/docs/providers/gemini) and the [quickstart](/docs/quickstart) for details.
 
 ## Review controls in Excel
@@ -55,7 +59,7 @@ Microsoft 365 Copilot runs inside Microsoft 365 under your Microsoft plan and us
 
 OpenDocBot does not include telemetry and does not require an OpenDocBot account. It is source-available under a fair-code license, free for individuals and teams of up to 30 users, and can be self-hosted with SSO and managed configuration. Google's own terms cover API usage and data handling for your key. See the [license page](/docs/license) and the [features page](/docs/features).
 
-For PowerPoint workflows, see [Gemini in PowerPoint](/blog/gemini-in-powerpoint). For comparisons with other providers, read [Claude for Excel vs OpenDocBot](/blog/claude-for-excel-vs-opendocbot) and [ChatGPT in Excel](/blog/chatgpt-in-excel).
+For Word and PowerPoint workflows, see [Gemini in Word](/blog/gemini-in-word) and [Gemini in PowerPoint](/blog/gemini-in-powerpoint). For comparisons with other providers, read [Claude for Excel vs OpenDocBot](/blog/claude-for-excel-vs-opendocbot) and [ChatGPT in Excel](/blog/chatgpt-in-excel). For pricing, see [Free AI add-in for Excel](/blog/free-ai-add-in-for-excel).
 
 ## FAQ
 

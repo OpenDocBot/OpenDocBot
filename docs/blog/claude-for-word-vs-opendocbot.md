@@ -83,6 +83,10 @@ If you have a 15-person firm where 3 people use Claude heavily every day and 12 
 3. Create an API key at `https://console.anthropic.com/settings/keys`, paste it in, and select your preferred Claude model from the dropdown.
 4. Click **Test Connection**, then **Apply**.
 
+<div class="blog-demo">
+  <LiteYouTube id="4FMEw00J9_w" title="OpenDocBot Connecting Anthropic Claude" />
+</div>
+
 See the [Anthropic Claude setup guide](/docs/providers/anthropic) and [Amazon Bedrock setup guide](/docs/providers/bedrock) for details.
 
 For spreadsheets and slides, see [Claude for Excel vs OpenDocBot](/blog/claude-for-excel-vs-opendocbot) and [Claude for PowerPoint vs OpenDocBot](/blog/claude-for-powerpoint-vs-opendocbot).
