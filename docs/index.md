@@ -5,6 +5,7 @@ title: "OpenDocBot: AI add-in for Word, Excel and PowerPoint"
 description: "AI add-in for Word, Excel and PowerPoint with your own API key: OpenAI, Claude, Gemini or local Ollama. Free up to 30 users, no per-seat fee."
 
 hero:
+  name: OpenDocBot
   text: The Office AI agent you can actually trust
   tagline: Client-side, provider-agnostic, and fully auditable. No lock-in. No hidden telemetry.
   actions:

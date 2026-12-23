@@ -352,8 +352,22 @@ div[class*="language-"]::before {
   letter-spacing: -0.02em;
 }
 .VPHomeHero .name {
-  color: var(--vp-c-brand-1);
-  text-shadow: 0 0 24px rgba(61, 220, 132, 0.4);
+  margin: 0 0 1rem;
+  color: #ffffff;
+  -webkit-text-fill-color: #ffffff;
+  background: none;
+  font-family: "JetBrains Mono Variable", var(--vp-font-family-mono);
+  font-size: clamp(36px, 6.3vw, 62px);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.08;
+  text-shadow: none;
+}
+.VPHomeHero .name::before {
+  content: ">";
+  margin-right: 0.08em;
+  color: #16ca61;
+  -webkit-text-fill-color: #16ca61;
 }
 
 /* VitePress caps .text/.tagline at 576px (half the 1152px hero container),
@@ -367,18 +381,6 @@ div[class*="language-"]::before {
   max-width: 1000px;
   font-size: clamp(15px, 1.4vw, 18px);
   line-height: 1.5;
-}
-
-/* --- home hero logo (replaces the hero name) ----------------------------- */
-.home-hero-logo {
-  display: flex;
-  justify-content: flex-start;
-  margin: 0 0 1.5rem;
-  max-width: 420px;
-}
-.home-hero-logo-img {
-  width: 100%;
-  height: auto;
 }
 
 /* --- home hero promo video (click-to-play) ------------------------------- */

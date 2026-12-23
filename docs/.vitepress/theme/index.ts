@@ -27,12 +27,6 @@ export default {
   },
   Layout() {
     return h(DefaultTheme.Layout, null, {
-      // The wordmark sits at the top of the hero info column, directly
-      // above the "Free the Office AI ecosystem" text (replacing the name).
-      "home-hero-info-before": () =>
-        h("div", { class: "home-hero-logo" }, [
-          h("img", { src: withBase("/logo.svg"), alt: "OpenDocBot", class: "home-hero-logo-img" }),
-        ]),
       // Self-running product demo, placed below the hero buttons and above the
       // features. Scripted DOM/CSS recreation of the taskpane — no video, no
       // iframe, no network. Scenario buttons switch the animated scene.
@@ -51,6 +45,16 @@ export default {
           h("a", { href: withBase("/terms") }, "Terms of Use"),
           h("span", { class: "vp-legal-sep" }, "·"),
           h("a", { href: withBase("/enterprise") }, "Enterprise"),
+          h("span", { class: "vp-legal-sep" }, "·"),
+          h(
+            "a",
+            {
+              href: "https://www.linkedin.com/company/opendocbot",
+              target: "_blank",
+              rel: "noopener noreferrer",
+            },
+            "LinkedIn",
+          ),
           h("span", { class: "vp-legal-sep" }, "·"),
           h(
             "a",

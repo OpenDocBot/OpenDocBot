@@ -6,6 +6,12 @@ import { defineConfig } from "vitepress";
 // sets VITEPRESS_BASE from the repo name; local preview uses the root path.
 const base = process.env.VITEPRESS_BASE || "/";
 const siteUrl = "https://opendocbot.com";
+const organizationId = `${siteUrl}/#organization`;
+const organizationSameAs = [
+  "https://github.com/OpenDocBot",
+  "https://www.linkedin.com/company/opendocbot",
+  "https://marketplace.microsoft.com/en-us/product/WA200012650?tab=Overview",
+];
 const blogDir = fileURLToPath(new URL("../blog", import.meta.url));
 
 function readFrontmatter(source: string) {
@@ -261,9 +267,15 @@ export default defineConfig({
           url: `${host}/blog/`,
         },
         mainEntityOfPage: { "@type": "WebPage", "@id": url },
-        author: { "@type": "Organization", name: "OpenDocBot", url: host },
+        author: {
+          "@type": "Organization",
+          "@id": organizationId,
+          name: "OpenDocBot",
+          url: host,
+        },
         publisher: {
           "@type": "Organization",
+          "@id": organizationId,
           name: "OpenDocBot",
           url: host,
           logo: { "@type": "ImageObject", url: `${host}/logo.svg` },
@@ -298,6 +310,37 @@ export default defineConfig({
       ]);
     }
 
+    if (isHome) {
+      const organization = {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": organizationId,
+        name: "OpenDocBot",
+        url: host,
+        logo: { "@type": "ImageObject", url: `${host}/logo.svg` },
+        sameAs: organizationSameAs,
+      };
+      const website = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": `${host}/#website`,
+        name: "OpenDocBot",
+        url: host,
+        inLanguage: "en-US",
+        publisher: { "@id": organizationId },
+      };
+      head.push([
+        "script",
+        { type: "application/ld+json" },
+        JSON.stringify(organization),
+      ]);
+      head.push([
+        "script",
+        { type: "application/ld+json" },
+        JSON.stringify(website),
+      ]);
+    }
+
     return head;
   },
 
@@ -306,7 +349,7 @@ export default defineConfig({
   },
 
   themeConfig: {
-    logo: "/logo-mark.svg",
+    logo: { src: "/logo-mark.svg", alt: "OpenDocBot" },
     // Hide the "OpenDocBot" title text next to the nav logo (mark only).
     siteTitle: false,
     nav: [
