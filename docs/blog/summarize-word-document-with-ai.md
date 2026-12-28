@@ -88,7 +88,7 @@ OpenDocBot is free for individuals and teams of up to 30 users. You pay your pro
   <HeroDemo initial="hitl" :show-tabs="false" />
 </div>
 
-For related workflows, read [Translating a Word document with AI](/blog/translate-word-document-with-ai), [Extracting tables from a PDF into Excel](/blog/extract-tables-from-pdf-into-excel) and [Preserving Word formatting while editing with AI](/blog/preserve-word-formatting-styles-and-lists-with-ai).
+For related workflows, read [Translating a Word document with AI](/blog/translate-word-document-with-ai), [Extract text and tables from PDFs with local OCR](/blog/local-ocr-for-scanned-pdfs-in-office) and [Preserving Word formatting while editing with AI](/blog/preserve-word-formatting-styles-and-lists-with-ai).
 
 ## FAQ
 

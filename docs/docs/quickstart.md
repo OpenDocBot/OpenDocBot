@@ -73,6 +73,6 @@ also covers the team features you get when you self-host:
 - [MCP](/docs/mcp): connect external tools to the chat
 - [Self-hosting](/docs/selfhosting): Docker, the proxy, production manifests
 - [GPT for Word retirement alternatives](/blog/gpt-for-word-is-retiring-alternatives): compare replacement options
-- [Migrate from GPT for Word](/blog/migrating-from-gpt-for-word-to-opendocbot): 5-minute migration guide
+- [GPT for Word retirement and migration guide](/blog/gpt-for-word-is-retiring-alternatives): replacements, migration steps and Skills
 - [BYOK Word add-ins compared](/blog/byok-word-add-ins-compared-2026): 2026 comparison
 - [Blog](/blog/): all guides, benchmarks, and compliance articles

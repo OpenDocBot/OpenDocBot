@@ -36,7 +36,7 @@ Organizations above 30 users need to review the license terms. See the [license 
 - **OpenRouter free models:** some models end in `:free`, but availability, rate limits and terms can change. Test them before using them for recurring work.
 - **Self-hosting:** free up to 30 users, with hosting, certificates and updates managed by your team.
 
-See [What does AI in Word and Excel actually cost when you pay per token](/blog/real-cost-of-byok-ai-in-microsoft-office) and [Microsoft 365 Copilot vs a BYOK Office agent](/blog/microsoft-365-copilot-vs-byok-office-agent) for pricing frameworks. Vendor plans and prices change, so check current terms for Copilot, ChatGPT and Claude before comparing budgets.
+See [What does AI in Microsoft Office actually cost](/blog/real-cost-of-byok-ai-in-microsoft-office) for token costs, Copilot comparisons and prompt caching. Vendor plans and prices change, so check current terms for Copilot, ChatGPT and Claude before comparing budgets.
 
 ## What OpenDocBot can do in PowerPoint
 

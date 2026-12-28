@@ -21,6 +21,7 @@
 ## Blog
 - Blog index: https://opendocbot.com/blog/
 - RSS feed: https://opendocbot.com/feed.xml
+- [Claude for Word, Excel and PowerPoint vs OpenDocBot](https://opendocbot.com/blog/claude-for-office-vs-opendocbot): compare Claude add-ins with using Claude via API key, Bedrock or OpenRouter in OpenDocBot.
 - [Gemini in Word: Use Your Own Google API Key](https://opendocbot.com/blog/gemini-in-word): use Google Gemini in Word with a Google AI Studio API key.
 - [DeepSeek in PowerPoint: Generate Slides with Your Key](https://opendocbot.com/blog/deepseek-in-powerpoint): generate and edit slides with DeepSeek and your own API key.
 - [DeepSeek in Word: Draft and Edit with Your Own API Key](https://opendocbot.com/blog/deepseek-in-word): draft, edit and review documents with DeepSeek in Word.
@@ -30,32 +31,24 @@
 - [Free AI Add-in for Word: What Is Actually Free](https://opendocbot.com/blog/free-ai-add-in-for-word): what is free and what provider API keys cost in Word.
 - [Free AI Add-in for Excel: What Is Actually Free](https://opendocbot.com/blog/free-ai-add-in-for-excel): what is free and what provider API keys cost in Excel.
 - [Free AI Add-in for PowerPoint: What Is Actually Free](https://opendocbot.com/blog/free-ai-add-in-for-powerpoint): what is free and what provider API keys cost in PowerPoint.
-- [AI Formula Generator for Excel: Build Native Formulas](https://opendocbot.com/blog/ai-formula-generator-for-excel): build native Excel formulas with an in-workbook agent.
+- [AI Formula Generator for Excel: Build Native Formulas](https://opendocbot.com/blog/ai-formula-generator-for-excel): build native Excel formulas, budget bridges and variance tables.
 - [How to Summarize a Word Document with AI](https://opendocbot.com/blog/summarize-word-document-with-ai): summarize Word documents and attached files with review controls.
 - [Translate a Word Document with AI, Keep Formatting](https://opendocbot.com/blog/translate-word-document-with-ai): translate in place while preserving styles and lists.
-- [Extract Tables from a PDF into Excel with AI](https://opendocbot.com/blog/extract-tables-from-pdf-into-excel): extract digital and scanned PDF tables with local OCR.
 - [DeepSeek Excel Add-in](https://opendocbot.com/blog/deepseek-excel-add-in): use DeepSeek in Excel with your own API key.
 - [Gemini Excel Add-in](https://opendocbot.com/blog/gemini-excel-add-in): use Google Gemini in Excel with a Google AI Studio API key.
-- [Claude for Excel vs OpenDocBot](https://opendocbot.com/blog/claude-for-excel-vs-opendocbot): compare Claude for Excel with using Claude via API key or Bedrock in OpenDocBot.
 - [ChatGPT in Excel](https://opendocbot.com/blog/chatgpt-in-excel): use OpenAI models in Excel with your own API key.
 - [Gemini in PowerPoint](https://opendocbot.com/blog/gemini-in-powerpoint): use Google Gemini in PowerPoint with your own API key.
-- [Claude for PowerPoint vs OpenDocBot](https://opendocbot.com/blog/claude-for-powerpoint-vs-opendocbot): compare Claude for PowerPoint with using Claude via API key or Bedrock in OpenDocBot.
 - [ChatGPT in PowerPoint](https://opendocbot.com/blog/chatgpt-in-powerpoint): use OpenAI models in PowerPoint with your own API key.
-- [GPT for Word Retired on December 11, 2026: What to Use Instead](https://opendocbot.com/blog/gpt-for-word-is-retiring-alternatives): comparison of replacement options for Word, Excel, and PowerPoint.
-- [Switching from GPT for Word to OpenDocBot: A 5-Minute Migration Guide](https://opendocbot.com/blog/migrating-from-gpt-for-word-to-opendocbot): feature mapping and installation steps.
-- [Claude for Word vs OpenDocBot: Two Ways to Run Anthropic Models in Office](https://opendocbot.com/blog/claude-for-word-vs-opendocbot): Claude subscription add-in compared with Anthropic API or Bedrock via OpenDocBot.
+- [GPT for Word Retired on December 11, 2026: What to Use Instead](https://opendocbot.com/blog/gpt-for-word-is-retiring-alternatives): comparison of replacement options, migration steps and reusable Skills.
 - [ChatGPT for Word vs OpenDocBot: Account Subscription vs Your Own API Key](https://opendocbot.com/blog/chatgpt-for-word-vs-opendocbot): ChatGPT add-in compared with BYOK OpenDocBot.
 - [Bring-Your-Own-Key (BYOK) AI Add-ins for Microsoft Word in 2026](https://opendocbot.com/blog/byok-word-add-ins-compared-2026): comparison of BYOK Office add-ins.
-- [Microsoft 365 Copilot vs a BYOK Office Agent: The Real Cost for 10 to 250 Users](https://opendocbot.com/blog/microsoft-365-copilot-vs-byok-office-agent): seat pricing compared with token-based BYOK costs.
-- [Using AI in Microsoft Word Under a HIPAA BAA: Why Client-Side Architecture Matters](https://opendocbot.com/blog/hipaa-compliant-ai-in-microsoft-word-with-openai-baa): data flows and provider BAA considerations.
+- [AI in Word for Law Firms: Contract Review Without SaaS](https://opendocbot.com/blog/ai-for-law-firms-in-microsoft-word-without-saas-lock-in): legal workflows with Suggestion Mode and API keys.
+- [Using AI in Microsoft Word Under a HIPAA BAA](https://opendocbot.com/blog/hipaa-compliant-ai-in-microsoft-word-with-openai-baa): data flows, provider BAA considerations and clinical report workflows.
 - [GDPR and EU Data Residency for Microsoft Office AI: Four Architectures Compared](https://opendocbot.com/blog/gdpr-and-eu-data-residency-for-office-ai): data residency options for EU teams.
-- [Self-Hosting OpenDocBot for Microsoft 365](https://opendocbot.com/blog/selfhosting-opendocbot): self-hosting walkthrough.
-- [Rolling Out a Shared AI Add-in to 30 Users for Free with Microsoft Entra ID SSO](https://opendocbot.com/blog/deploy-office-ai-with-entra-id-sso-and-managed-config): SSO and managed configuration deployment.
-- [What Does AI in Word and Excel Actually Cost When You Pay Per Token?](https://opendocbot.com/blog/real-cost-of-byok-ai-in-microsoft-office): token cost benchmarks for common Office tasks.
-- [Extracting Tables and Text from Scanned PDFs into Word and Excel Without Cloud OCR](https://opendocbot.com/blog/local-ocr-for-scanned-pdfs-in-office): local Tesseract OCR workflow.
-- [Turning Your Saved Prompts into Reusable Office Agent Skills (SKILL.md)](https://opendocbot.com/blog/convert-gpt-for-word-prompts-to-agent-skills): reusable Skills examples and migration tips.
+- [Self-Hosting OpenDocBot for Microsoft 365](https://opendocbot.com/blog/selfhosting-opendocbot): self-hosting, SSO, offline and air-gapped deployments.
+- [What Does AI in Microsoft Office Actually Cost?](https://opendocbot.com/blog/real-cost-of-byok-ai-in-microsoft-office): token costs, Copilot comparison and prompt caching.
+- [Extract Text and Tables from PDFs with Local OCR](https://opendocbot.com/blog/local-ocr-for-scanned-pdfs-in-office): local Tesseract OCR workflow for Word and Excel.
 - [Connecting GitHub, Linear, and Notion to Word, Excel, and PowerPoint with MCP](https://opendocbot.com/blog/connect-github-notion-and-linear-to-office-via-mcp): MCP setup and approval workflow.
-- [How to Review a Contract in Microsoft Word Using AI Suggestion Mode](https://opendocbot.com/blog/review-and-redline-contracts-in-word-with-suggestion-mode): read-only review with native Word comments.
 - [Auditing PowerPoint Decks for Overlapping Shapes, Z-Order Bugs, and Contrast Issues](https://opendocbot.com/blog/fix-powerpoint-layout-overlap-and-contrast-automatically): automated slide layout and accessibility checks.
 
 ## Legal

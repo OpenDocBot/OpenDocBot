@@ -38,7 +38,7 @@ OpenDocBot connects to AI models through your own provider account or a local mo
 - **OpenRouter free models:** some models have a `:free` suffix, but availability, limits and terms can change. Do not build a critical workflow on a free model without checking the current rules.
 - **Self-hosting:** OpenDocBot is free up to 30 users, but you provide the server, domain, certificate, updates and access controls.
 
-For a detailed token-cost example, read [What does AI in Word and Excel actually cost when you pay per token](/blog/real-cost-of-byok-ai-in-microsoft-office). For a wider comparison, read [Microsoft 365 Copilot vs a BYOK Office agent](/blog/microsoft-365-copilot-vs-byok-office-agent). Exact Copilot, ChatGPT and Claude prices depend on plan, region and commercial terms, so check the vendor's current pricing before making a budget decision.
+For a detailed token-cost example and Copilot comparison, read [What does AI in Microsoft Office actually cost](/blog/real-cost-of-byok-ai-in-microsoft-office). Exact Copilot, ChatGPT and Claude prices depend on plan, region and commercial terms, so check the vendor's current pricing before making a budget decision.
 
 ## What OpenDocBot can do in Word
 

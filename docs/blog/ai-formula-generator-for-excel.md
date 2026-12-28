@@ -1,8 +1,9 @@
 ---
 title: "AI Formula Generator for Excel: Build Native Formulas"
-description: "How to use OpenDocBot as an AI formula generator inside Microsoft Excel, with native formulas, review controls and prompts that work."
+description: "Build native Excel formulas, budget bridges and variance tables with OpenDocBot, with review controls and practical prompts."
 pageClass: blog-post
 date: "2026-12-21"
+updated: "2026-12-28"
 sidebar: false
 outline: false
 prev: false
@@ -54,6 +55,25 @@ Create a variance column that compares Actuals in column D with Budget in column
 Explain this formula in plain English and rewrite it to avoid the hardcoded range: =SUM(C2:C41)-C42. Then check whether the result matches the SUMIFS total in the summary table.
 ```
 
+## Example: a budget vs actuals variance sheet
+
+Early spreadsheet AI add-ins popularized custom cell functions like `=GPT("calculate variance", A2:B2)`. Those functions can be useful for ad hoc text tasks, but they are a poor fit for financial models. The value can change on recalculation, the workbook depends on an add-in that recipients may not have, and an auditor cannot read the calculation in the formula bar.
+
+OpenDocBot writes native formulas and formatting instead, so the workbook still works when it is sent to a colleague, client or auditor without OpenDocBot installed.
+
+Suppose the workbook has two source tabs, `Budget_FY26` and `Actuals_FY26`, and you want a monthly board pack:
+
+```text
+Create a worksheet named 'Executive_Variance' with columns: Account Code, Account Name, Department, Nov Budget, Nov Actuals, Variance ($), Variance (%), Status Flag.
+Use native SUMIFS formulas for Budget and Actuals. Do not hardcode the totals.
+Calculate Variance ($) and Variance (%) with formulas. Set Status Flag to REVIEW when the absolute variance is at least $10,000 and the percentage variance is at least 10%.
+Add subtotals by Department, a Grand Total row, currency and percentage formats, and fitted column widths.
+```
+
+With **Human in the Loop** on, review the proposed `SUMIFS` ranges in the approval card before the cells are written. Once the sheet calculates, the agent can read the flagged rows, look up the underlying ledger transactions and add a driver commentary column that cites real vendors and amounts.
+
+If you repeat the same close every month, save the procedure as an Excel Skill (`/monthly-variance`) so the layout and formulas are created in one turn.
+
 ## Review the formula before you trust it
 
 OpenDocBot has two controls that fit spreadsheet work:
@@ -71,7 +91,7 @@ When **Human in the Loop** is enabled, you can reject a formula that references 
 - **Test on a copy.** For financial models or shared workbooks, work on a copy and keep a version you can restore.
 - **Do not rely on a model for financial advice.** Review material formulas and totals before using the workbook for reporting, tax or investment decisions.
 
-For model-building patterns, read [Building budget bridges and variance tables in Excel](/blog/build-financial-models-and-variance-tables-in-excel). For cleaning source data first, read [Cleaning messy Excel exports](/blog/clean-and-audit-messy-excel-sheets-with-ai).
+For cleaning source data first, read [Cleaning messy Excel exports](/blog/clean-and-audit-messy-excel-sheets-with-ai). For related workflows, read [Extract text and tables from PDFs with local OCR](/blog/local-ocr-for-scanned-pdfs-in-office).
 
 ## Privacy and cost
 

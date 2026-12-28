@@ -81,7 +81,7 @@ Excel supports both **Human in the Loop** approval cards and **Suggestion Mode**
 
 Ollama runs on hardware you manage. OpenDocBot does not include telemetry and does not require an OpenDocBot account. The local server's access controls, logs and network exposure are your responsibility. If you use a shared Ollama server, other people with access to that server may see its logs or models.
 
-For a deeper look at local and offline setups, read [OpenDocBot + Ollama](/blog/provider-ollama) and [Running a completely offline AI agent in Office](/blog/air-gapped-and-offline-ai-in-office). For spreadsheet workflows, see [Cleaning messy Excel exports](/blog/clean-and-audit-messy-excel-sheets-with-ai).
+For a deeper look at local and offline setups, read [OpenDocBot + Ollama](/blog/provider-ollama) and [Self-Hosting OpenDocBot for Microsoft 365](/blog/selfhosting-opendocbot). For spreadsheet workflows, see [Cleaning messy Excel exports](/blog/clean-and-audit-messy-excel-sheets-with-ai).
 
 ## FAQ
 

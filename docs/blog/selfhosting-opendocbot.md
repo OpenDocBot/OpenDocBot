@@ -5,15 +5,14 @@ ogImage: /og/blog-selfhosting.png
 ogImageAlt: "Self-hosting OpenDocBot for Microsoft 365: your server, your identity provider, your configuration."
 pageClass: blog-post
 date: "2026-11-11"
+updated: "2026-12-28"
 sidebar: false
 outline: false
 prev: false
 next: false
 ---
 
-# Your Office Harness, on your own terms
-
-Self-hosting the Microsoft 365 add-in for teams
+# Self-Hosting OpenDocBot for Microsoft 365
 
 By OpenDocBot · November 11, 2026
 
@@ -102,6 +101,60 @@ Three steps remain:
 3. If you skipped SSO in the wizard, add the `OPENDOCBOT_OIDC_*` settings to `.env` and restart. To set the provider, model and API key once for everyone, add `OPENDOCBOT_MANAGED_CONFIG` or `OPENDOCBOT_MANAGED_CONFIG_FILE` to `.env` and restart. Managed configuration requires SSO.
 
 The [self-hosting guide](https://opendocbot.com/docs/selfhosting) covers certificate trust, renewal, the manual Docker path, Node and static hosting. The [SSO](https://opendocbot.com/docs/enterprise/sso) and [managed configuration](https://opendocbot.com/docs/enterprise/managed-configuration) guides cover the team settings.
+
+## Roll out with Microsoft Entra ID
+
+For a team that signs in with Microsoft work accounts, the rollout has four parts:
+
+1. **Register the app in Microsoft Entra ID.** Create a single-tenant app registration, set the redirect URI to `https://your-host/auth/callback`, copy the client ID and tenant ID, and create a client secret. If you want group-based access, add a groups claim and note the group object ID.
+2. **Run the setup wizard with OIDC.** Enter the issuer URL (`https://login.microsoftonline.com/<tenant-id>/v2.0`), client ID, client secret and optional allowed group IDs when `./setup.sh` asks. The wizard writes the settings and builds `dist/manifest.xml`.
+3. **Add managed configuration to `.env`.** Set the provider, endpoint, model and key once for everyone:
+   ```dotenv
+   OPENDOCBOT_MANAGED_CONFIG={"presetId":"openai","baseUrl":"https://api.openai.com/v1","apiKey":"sk-proj-...","model":"gpt-5.6-luna","allowResponseStorage":false}
+   ```
+   Restart with `docker compose up -d`. Signed-in users inherit the configuration; forced fields are read-only and the raw key is hidden. Settings you omit remain editable.
+4. **Publish the manifest.** Upload `dist/manifest.xml` in the Microsoft 365 admin center under **Settings → Integrated apps → Upload custom apps** and assign it to your target group. The ribbon button appears for those users after the admin center processes the assignment.
+
+The [Entra ID guide](/docs/enterprise/entra-id) and [managed configuration guide](/docs/enterprise/managed-configuration) cover the individual blades and fields.
+
+<div class="blog-demo">
+  <SelfHostDiagram />
+</div>
+
+## Offline and air-gapped deployments
+
+For teams that need model inference inside an isolated network, the same add-in can run without public cloud dependencies.
+
+The stack has three parts:
+
+- **Local LLM server:** Ollama, vLLM, llama.cpp or TGI on an internal GPU host, for example `http://llm.internal.lan:11434/v1`. Set `OLLAMA_ORIGINS` to the add-in hostname.
+- **OpenDocBot server:** Docker or Node on an internal HTTPS hostname, for example `https://opendocbot.internal.lan`.
+- **Office clients:** Word, Excel and PowerPoint on Windows or macOS, loading the add-in from your hostname and sending prompts to your model endpoint.
+
+Start the local model server on the internal network, then run the setup wizard on the OpenDocBot host:
+
+```bash
+git clone https://github.com/OpenDocBot/OpenDocBot.git
+cd OpenDocBot
+./setup.sh --yes --host opendocbot.internal.lan
+```
+
+Set the local model once in `.env`:
+
+```dotenv
+OPENDOCBOT_MANAGED_REQUIRE_SSO=false
+OPENDOCBOT_MANAGED_CONFIG={"presetId":"ollama","baseUrl":"http://llm.internal.lan:11434/v1","model":"llama3.1:70b","useLegacyCompletions":true}
+```
+
+If the model server is reachable only from the OpenDocBot host, add `"useProxy": true` to the managed configuration so requests go through the self-hosted proxy. If the endpoint needs a bearer token, put the deployment behind your OIDC provider and keep managed configuration enabled.
+
+Distribute `dist/manifest.xml` through one of these paths:
+
+- A Windows network share catalog configured by Group Policy.
+- A macOS `wef` folder for Word, Excel and PowerPoint.
+- The Microsoft 365 admin center in a hybrid environment.
+
+Document editing, local attachments, Skills, Suggestion Mode and sandboxed custom code work without public internet access. Standard text-layer PDFs and Office files parse locally. Scanned PDF OCR downloads the Tesseract runtime and language data from jsDelivr on first use, so pre-seed or omit OCR in a fully air-gapped environment. See the [self-hosting documentation](/docs/selfhosting) for certificate trust and manual deployment options.
 
 ## Who this is for
 

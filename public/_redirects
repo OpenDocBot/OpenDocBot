@@ -3,3 +3,31 @@
 
 # Directory index pages are canonical with a trailing slash.
 /docs/providers /docs/providers/ 301
+/blog/build-financial-models-and-variance-tables-in-excel /blog/ai-formula-generator-for-excel 301
+/blog/build-financial-models-and-variance-tables-in-excel/ /blog/ai-formula-generator-for-excel 301
+/blog/convert-gpt-for-word-prompts-to-agent-skills /blog/gpt-for-word-is-retiring-alternatives 301
+/blog/convert-gpt-for-word-prompts-to-agent-skills/ /blog/gpt-for-word-is-retiring-alternatives 301
+/blog/migrating-from-gpt-for-word-to-opendocbot /blog/gpt-for-word-is-retiring-alternatives 301
+/blog/migrating-from-gpt-for-word-to-opendocbot/ /blog/gpt-for-word-is-retiring-alternatives 301
+/blog/extract-tables-from-pdf-into-excel /blog/local-ocr-for-scanned-pdfs-in-office 301
+/blog/extract-tables-from-pdf-into-excel/ /blog/local-ocr-for-scanned-pdfs-in-office 301
+/blog/review-and-redline-contracts-in-word-with-suggestion-mode /blog/ai-for-law-firms-in-microsoft-word-without-saas-lock-in 301
+/blog/review-and-redline-contracts-in-word-with-suggestion-mode/ /blog/ai-for-law-firms-in-microsoft-word-without-saas-lock-in 301
+/blog/ai-in-word-for-forensic-psychology-and-clinical-reports /blog/hipaa-compliant-ai-in-microsoft-word-with-openai-baa 301
+/blog/ai-in-word-for-forensic-psychology-and-clinical-reports/ /blog/hipaa-compliant-ai-in-microsoft-word-with-openai-baa 301
+/blog/sandboxed-office-js-code-execution-how-it-works /blog/how-to-audit-an-office-add-in-network-and-storage 301
+/blog/sandboxed-office-js-code-execution-how-it-works/ /blog/how-to-audit-an-office-add-in-network-and-storage 301
+/blog/deploy-office-ai-with-entra-id-sso-and-managed-config /blog/selfhosting-opendocbot 301
+/blog/deploy-office-ai-with-entra-id-sso-and-managed-config/ /blog/selfhosting-opendocbot 301
+/blog/air-gapped-and-offline-ai-in-office /blog/selfhosting-opendocbot 301
+/blog/air-gapped-and-offline-ai-in-office/ /blog/selfhosting-opendocbot 301
+/blog/microsoft-365-copilot-vs-byok-office-agent /blog/real-cost-of-byok-ai-in-microsoft-office 301
+/blog/microsoft-365-copilot-vs-byok-office-agent/ /blog/real-cost-of-byok-ai-in-microsoft-office 301
+/blog/prompt-caching-in-office-agents-anthropic-gemini-openai /blog/real-cost-of-byok-ai-in-microsoft-office 301
+/blog/prompt-caching-in-office-agents-anthropic-gemini-openai/ /blog/real-cost-of-byok-ai-in-microsoft-office 301
+/blog/claude-for-word-vs-opendocbot /blog/claude-for-office-vs-opendocbot 301
+/blog/claude-for-word-vs-opendocbot/ /blog/claude-for-office-vs-opendocbot 301
+/blog/claude-for-excel-vs-opendocbot /blog/claude-for-office-vs-opendocbot 301
+/blog/claude-for-excel-vs-opendocbot/ /blog/claude-for-office-vs-opendocbot 301
+/blog/claude-for-powerpoint-vs-opendocbot /blog/claude-for-office-vs-opendocbot 301
+/blog/claude-for-powerpoint-vs-opendocbot/ /blog/claude-for-office-vs-opendocbot 301

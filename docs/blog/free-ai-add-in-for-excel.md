@@ -36,7 +36,7 @@ Above 30 users in an organization, different license terms apply. Read the [lice
 - **OpenRouter free models:** some models end in `:free`, but limits, availability and terms can change. Treat them as useful for testing, not as a permanent guarantee.
 - **Self-hosting:** free up to 30 users, with infrastructure, certificates and updates managed by you.
 
-See [What does AI in Word and Excel actually cost when you pay per token](/blog/real-cost-of-byok-ai-in-microsoft-office) and [Microsoft 365 Copilot vs a BYOK Office agent](/blog/microsoft-365-copilot-vs-byok-office-agent) for cost comparisons. Vendor prices and plan terms change, so verify current pricing before budgeting.
+See [What does AI in Microsoft Office actually cost](/blog/real-cost-of-byok-ai-in-microsoft-office) for token costs, Copilot comparisons and prompt caching. Vendor prices and plan terms change, so verify current pricing before budgeting.
 
 ## What OpenDocBot can do in Excel
 

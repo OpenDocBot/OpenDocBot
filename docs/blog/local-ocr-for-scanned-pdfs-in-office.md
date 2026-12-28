@@ -1,15 +1,16 @@
 ---
-title: "Extracting Tables and Text from Scanned PDFs into Word and Excel Without Cloud OCR"
-description: "How OpenDocBot runs Tesseract OCR at 300 DPI locally inside your browser to extract text and tables from scanned, image-only PDFs into Word and Excel without uploading files to a third-party OCR server."
+title: "Extract Text and Tables from PDFs with Local OCR"
+description: "How OpenDocBot extracts text and tables from digital or scanned PDFs into Word and Excel with local Tesseract OCR, review controls and no cloud OCR."
 pageClass: blog-post
 date: "2026-11-23"
+updated: "2026-12-28"
 sidebar: false
 outline: false
 prev: false
 next: false
 ---
 
-# Extracting Tables and Text from Scanned PDFs into Word and Excel Without Cloud OCR
+# Extract Text and Tables from PDFs with Local OCR
 
 By OpenDocBot · November 23, 2026
 
@@ -78,6 +79,24 @@ If you are scanning German contracts, Spanish invoices, or French medical report
   <ZeroProxyDiagram />
 </div>
 
+## Extract tables from a PDF into Excel
+
+Use this workflow when the PDF contains a pricing table, invoice, bank statement or report that needs to become a working spreadsheet.
+
+1. Open a blank or working worksheet in Microsoft Excel.
+2. Attach the PDF and click **Run OCR** if OpenDocBot reports that it has no text layer.
+3. Describe the columns, destination range and checks you need.
+4. Keep **Human in the Loop** enabled and inspect the proposed cell writes before approving them.
+5. Compare row counts, totals, dates, currency symbols and leading zeros against the original PDF.
+
+Example prompt:
+
+```text
+Extract the pricing table from the attached PDF into the active worksheet starting at A3. Use these columns: SKU, Description, Unit Price, Quantity, Line Total. Format the prices as currency, add a SUM formula for the total, and flag any row where Quantity multiplied by Unit Price does not match Line Total.
+```
+
+PDF tables can contain merged cells, wrapped lines, footnotes or rows that continue across pages. Check the imported table before using it for invoices, payroll, tax or financial reporting. Use **Suggestion Mode** in Excel if you want the agent to leave review comments on cells without changing values. The OCR confidence score is a warning, not a guarantee, and OpenDocBot does not provide financial, legal or medical advice.
+
 ## Supported attachment formats beyond PDFs
 
 In addition to digital and scanned `.pdf` files, you can drop any of the following local files (up to 5 files, 25 MB each) into a Word, Excel, or PowerPoint conversation, all parsed locally in your browser:
@@ -87,6 +106,20 @@ In addition to digital and scanned `.pdf` files, you can drop any of the followi
 
 To protect your document against indirect prompt injection, OpenDocBot explicitly marks attached file contents as untrusted data rather than system instructions when assembling the prompt.
 
-For a focused table-import workflow, read [Extracting tables from a PDF into Excel](/blog/extract-tables-from-pdf-into-excel).
+For the next step after extraction, read [Cleaning messy Excel exports](/blog/clean-and-audit-messy-excel-sheets-with-ai) and [AI formula generator for Excel](/blog/ai-formula-generator-for-excel).
+
+## FAQ
+
+### Can I convert a PDF table into Excel?
+
+You can ask OpenDocBot to extract the table from an attached PDF and write it into the open workbook. Review the result because PDF tables can contain merged cells, footnotes or OCR errors.
+
+### Does OpenDocBot use cloud OCR?
+
+No. Scanned PDFs use local Tesseract OCR in the browser. The extracted text is then sent to your chosen AI provider with the prompt.
+
+### Can I extract tables from a scanned PDF?
+
+Yes. Attach the PDF, run local OCR when prompted and review the confidence score. Quality depends on the scan resolution and layout.
 
 [**Install OpenDocBot from the Microsoft Marketplace**](https://marketplace.microsoft.com/en-us/product/WA200012650?tab=Overview) · [Read the File Attachments & OCR documentation](/docs/features#file-attachments)

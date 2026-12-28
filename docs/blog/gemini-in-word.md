@@ -73,7 +73,7 @@ Microsoft 365 Copilot runs inside Microsoft 365 under your Microsoft plan and us
 
 OpenDocBot does not include telemetry and does not require an OpenDocBot account. It is free for individuals and teams of up to 30 users, and it can be self-hosted with SSO and managed configuration. Google's terms cover API usage and data handling for your key. See the [license page](/docs/license) and the [features page](/docs/features).
 
-For spreadsheets and slides, read [Gemini Excel add-in](/blog/gemini-excel-add-in) and [Gemini in PowerPoint](/blog/gemini-in-powerpoint). For Word-specific comparisons, see [Claude for Word vs OpenDocBot](/blog/claude-for-word-vs-opendocbot) and [ChatGPT for Word vs OpenDocBot](/blog/chatgpt-for-word-vs-opendocbot).
+For spreadsheets and slides, read [Gemini Excel add-in](/blog/gemini-excel-add-in) and [Gemini in PowerPoint](/blog/gemini-in-powerpoint). For provider comparisons, see [Claude for Office vs OpenDocBot](/blog/claude-for-office-vs-opendocbot) and [ChatGPT for Word vs OpenDocBot](/blog/chatgpt-for-word-vs-opendocbot).
 
 ## FAQ
 

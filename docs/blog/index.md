@@ -14,6 +14,12 @@ Practical guides, compliance architecture, migration runbooks, and benchmarks fo
 
 ---
 
+### [Claude for Word, Excel and PowerPoint vs OpenDocBot](/blog/claude-for-office-vs-opendocbot)
+
+December 28, 2026
+
+Compare Anthropic's Claude add-ins for Microsoft 365 with using Claude through OpenDocBot and your own Anthropic, Bedrock or OpenRouter key.
+
 ### [Gemini in Word: Use Your Own Google API Key](/blog/gemini-in-word)
 
 December 21, 2026
@@ -72,7 +78,7 @@ How to use OpenDocBot in Microsoft PowerPoint for free up to 30 users, what prov
 
 December 21, 2026
 
-How to use OpenDocBot as an AI formula generator inside Microsoft Excel, with native formulas, review controls and prompts that work.
+Build native Excel formulas, budget bridges and variance tables with OpenDocBot, with review controls and practical prompts.
 
 ### [How to Summarize a Word Document with AI](/blog/summarize-word-document-with-ai)
 
@@ -86,12 +92,6 @@ December 21, 2026
 
 How to translate a Word document in place with OpenDocBot, keep styles and lists, review changes and avoid common translation mistakes.
 
-### [Extract Tables from a PDF into Excel with AI](/blog/extract-tables-from-pdf-into-excel)
-
-December 21, 2026
-
-How to extract table data from digital or scanned PDFs into Microsoft Excel with OpenDocBot, local OCR and approval controls.
-
 ### [DeepSeek Excel Add-in: Use DeepSeek in Excel with Your Own API Key](/blog/deepseek-excel-add-in)
 
 December 17, 2026
@@ -103,12 +103,6 @@ How to use DeepSeek inside Microsoft Excel with OpenDocBot and your own DeepSeek
 December 17, 2026
 
 How to use Google Gemini in Microsoft Excel with OpenDocBot and a Google AI Studio API key, including setup, formulas and review options.
-
-### [Claude for Excel vs OpenDocBot: Subscription vs Your Own API Key](/blog/claude-for-excel-vs-opendocbot)
-
-December 17, 2026
-
-Compare Anthropic's Claude for Excel add-in with using Claude through OpenDocBot and your own Anthropic API key, including setup and review controls.
 
 ### [ChatGPT in Excel: Use Your Own OpenAI API Key with OpenDocBot](/blog/chatgpt-in-excel)
 
@@ -122,12 +116,6 @@ December 17, 2026
 
 How to use Google Gemini in Microsoft PowerPoint with OpenDocBot and your own Google AI Studio API key, including setup and slide review.
 
-### [Claude for PowerPoint vs OpenDocBot: Subscription vs Your Own API Key](/blog/claude-for-powerpoint-vs-opendocbot)
-
-December 17, 2026
-
-Compare Anthropic's Claude add-in for PowerPoint with using Claude through OpenDocBot and your own Anthropic or Bedrock API key.
-
 ### [ChatGPT in PowerPoint: Use Your Own OpenAI API Key with OpenDocBot](/blog/chatgpt-in-powerpoint)
 
 December 17, 2026
@@ -138,13 +126,7 @@ How to use OpenAI models in Microsoft PowerPoint with OpenDocBot and a Platform 
 
 December 11, 2026
 
-Talarian shut down GPT for Word on December 11, 2026 to focus on Autosheet. Compare replacement add-ins for Microsoft Word, especially if you bring your own API key.
-
-### [Switching from GPT for Word to OpenDocBot: A 5-Minute Migration Guide](/blog/migrating-from-gpt-for-word-to-opendocbot)
-
-December 11, 2026
-
-Map every GPT for Word feature (API keys, custom instructions, selection context, Track Changes, and saved prompts) to its exact equivalent in OpenDocBot.
+Talarian shut down GPT for Word on December 11, 2026. Compare replacements, migrate your setup and turn saved prompts into reusable Skills.
 
 ### [Bring-Your-Own-Key (BYOK) AI Add-ins for Microsoft Word in 2026](/blog/byok-word-add-ins-compared-2026)
 
@@ -158,24 +140,6 @@ December 9, 2026
 
 A side-by-side technical comparison between OpenAI's official ChatGPT for Word add-in and OpenDocBot for Word, Excel, and PowerPoint.
 
-### [Claude for Word vs OpenDocBot: Two Ways to Run Anthropic Models in Office](/blog/claude-for-word-vs-opendocbot)
-
-December 8, 2026
-
-Compare Anthropic's official Claude for Word add-in with running Claude via your Anthropic Console or AWS Bedrock API key in OpenDocBot.
-
-### [Microsoft 365 Copilot vs a BYOK Office Agent: The Real Cost for 10 to 250 Users](/blog/microsoft-365-copilot-vs-byok-office-agent)
-
-December 7, 2026
-
-Calculate the 3-year cost of Microsoft 365 Copilot seats versus running a Bring-Your-Own-Key Office agent in Word, Excel, and PowerPoint.
-
-### [Turning Your Saved Prompts into Reusable Office Agent Skills (`SKILL.md`)](/blog/convert-gpt-for-word-prompts-to-agent-skills)
-
-December 6, 2026
-
-How to convert your old prompt library into structured, on-demand `SKILL.md` procedures for Word, Excel, and PowerPoint.
-
 ### [Reviewing AI Edits in Microsoft Word: Suggestion Mode, Approval Gates, and Track Changes](/blog/track-changes-and-ai-review-in-word)
 
 December 5, 2026
@@ -188,17 +152,11 @@ December 4, 2026
 
 How OpenAI's Responses API handles response storage, what OpenDocBot sends by default, and what you need to configure for Zero Data Retention (ZDR).
 
-### [Using AI in Microsoft Word Under a HIPAA BAA: Why Client-Side Architecture Matters](/blog/hipaa-compliant-ai-in-microsoft-word-with-openai-baa)
+### [Using AI in Microsoft Word Under a HIPAA BAA](/blog/hipaa-compliant-ai-in-microsoft-word-with-openai-baa)
 
 December 3, 2026
 
-If you already have a HIPAA Business Associate Agreement (BAA) with OpenAI, AWS, or Azure, most Word AI add-ins still break compliance by routing PHI through their own servers. Here is how a client-side add-in avoids the second-BAA trap.
-
-### [Drafting and Reviewing Forensic and Clinical Psychological Reports in Word Without Leaking PHI](/blog/ai-in-word-for-forensic-psychology-and-clinical-reports)
-
-December 2, 2026
-
-A practical workflow for clinical and forensic psychologists using Microsoft Word: persistent report templates, local OCR for scanned collateral records, and Suggestion Mode review.
+How practices with a HIPAA BAA with OpenAI, AWS or Azure can use AI in Word with client-side architecture, local OCR and clinical report review.
 
 ### [GDPR and EU Data Residency for Microsoft Office AI: Four Architectures Compared](/blog/gdpr-and-eu-data-residency-for-office-ai)
 
@@ -206,35 +164,23 @@ December 1, 2026
 
 How European organizations run AI in Word, Excel, and PowerPoint while keeping personal data inside the EU/EEA and minimizing GDPR Article 28 processors.
 
-### [How to Audit What Your Microsoft Office AI Add-in Actually Sends Over the Network](/blog/how-to-audit-an-office-add-in-network-and-storage)
+### [Audit an Office Add-in: Network, Storage and Sandbox](/blog/how-to-audit-an-office-add-in-network-and-storage)
 
 November 30, 2026
 
-How security teams inspect an Office add-in's network traffic, `localStorage` keys, and code execution sandbox in 10 minutes using browser DevTools.
+How security teams inspect an Office add-in's network traffic, localStorage keys and code sandbox in 10 minutes.
 
-### [AI in Microsoft Word for Law Firms: Contract Review and Redlining Without a $300/Seat Legal SaaS](/blog/ai-for-law-firms-in-microsoft-word-without-saas-lock-in)
+### [AI in Word for Law Firms: Contract Review Without SaaS](/blog/ai-for-law-firms-in-microsoft-word-without-saas-lock-in)
 
 November 29, 2026
 
-How solo attorneys, boutique law firms, and in-house legal teams use Claude and GPT inside Microsoft Word for contract review and redlining using their own API keys.
+How law firms use OpenDocBot in Microsoft Word for contract review, Suggestion Mode comments and redlining with their own API keys.
 
 ### [AI in Word and Excel for RIAs and Financial Advisors: Navigating Regulation S-P and Vendor Oversight](/blog/financial-advisors-ria-sec-finra-ai-in-office)
 
 November 28, 2026
 
 How Registered Investment Advisers (RIAs) and wealth managers use AI in Microsoft Word and Excel while minimizing service-provider scope under amended SEC Regulation S-P.
-
-### [Running a Completely Offline, Air-Gapped AI Agent in Word, Excel, and PowerPoint](/blog/air-gapped-and-offline-ai-in-office)
-
-November 27, 2026
-
-How defense contractors, patent attorneys, R&D labs, and public-sector teams deploy OpenDocBot and local LLMs on an internal LAN with zero internet access.
-
-### [How to Review a Contract in Microsoft Word Using AI Suggestion Mode](/blog/review-and-redline-contracts-in-word-with-suggestion-mode)
-
-November 26, 2026
-
-Use OpenDocBot's read-only Suggestion Mode in Microsoft Word to place anchored review comments on risky contract clauses without modifying a single word of the agreement.
 
 ### [Cleaning Messy Excel Exports and Auditing Formulas with an In-Workbook AI Agent](/blog/clean-and-audit-messy-excel-sheets-with-ai)
 
@@ -248,11 +194,11 @@ November 24, 2026
 
 How OpenDocBot builds native, editable PowerPoint slides from attached Word documents, Excel sheets, and PDFs while verifying layout overlap, z-order, and WCAG contrast.
 
-### [Extracting Tables and Text from Scanned PDFs into Word and Excel Without Cloud OCR](/blog/local-ocr-for-scanned-pdfs-in-office)
+### [Extract Text and Tables from PDFs with Local OCR](/blog/local-ocr-for-scanned-pdfs-in-office)
 
 November 23, 2026
 
-How OpenDocBot runs Tesseract OCR at 300 DPI locally inside your browser to extract text and tables from scanned, image-only PDFs without uploading files to a third-party OCR server.
+How OpenDocBot extracts text and tables from digital or scanned PDFs into Word and Excel with local Tesseract OCR, review controls and no cloud OCR.
 
 ### [Why Copy-Pasting from ChatGPT Breaks Word Formatting (and How In-Place Editing Fixes It)](/blog/preserve-word-formatting-styles-and-lists-with-ai)
 
@@ -266,23 +212,17 @@ November 21, 2026
 
 Copy this 450-word consulting proposal containing 11 planted errors, run 4 standardized prompts, and score Copilot, Claude, ChatGPT, or OpenDocBot in 5 minutes.
 
-### [Building Budget Bridges and Variance Tables in Excel with an AI Agent](/blog/build-financial-models-and-variance-tables-in-excel)
-
-November 20, 2026
-
-Why custom `=GPT()` spreadsheet functions break financial models, and how an in-workbook AI agent builds auditable `SUMIFS`, `XLOOKUP`, and variance tables using standard Excel formulas.
-
 ### [Auditing PowerPoint Decks for Overlapping Shapes, Z-Order Bugs, and Contrast Issues](/blog/fix-powerpoint-layout-overlap-and-contrast-automatically)
 
 November 19, 2026
 
 How OpenDocBot's layout auditor inspects slide geometry, shape stacking order, out-of-bounds text boxes, and WCAG color contrast inside Microsoft PowerPoint.
 
-### [What Does AI in Word and Excel Actually Cost When You Pay Per Token?](/blog/real-cost-of-byok-ai-in-microsoft-office)
+### [What Does AI in Microsoft Office Actually Cost?](/blog/real-cost-of-byok-ai-in-microsoft-office)
 
 November 18, 2026
 
-Detailed token arithmetic for real Microsoft Word, Excel, and PowerPoint tasks using your own OpenAI, Anthropic, Gemini, or DeepSeek API key.
+Token arithmetic for Word, Excel and PowerPoint tasks, a Copilot comparison and prompt caching behavior across providers in OpenDocBot.
 
 ### [Connecting Amazon Bedrock to Word, Excel, and PowerPoint with Bedrock API Keys](/blog/connect-amazon-bedrock-to-microsoft-office)
 
@@ -302,35 +242,17 @@ November 15, 2026
 
 How to connect DeepSeek and OpenRouter to Microsoft Word, Excel, and PowerPoint, filter for `:free` models, and lock inference to EU or US regions.
 
-### [How Prompt Caching Cuts Cost and Latency in Long Office Editing Sessions](/blog/prompt-caching-in-office-agents-anthropic-gemini-openai)
-
-November 14, 2026
-
-Why multi-turn AI agent loops in Word, Excel, and PowerPoint get expensive without caching, and how OpenDocBot manages prompt caching across Anthropic, Gemini, OpenAI, DeepSeek, and Bedrock.
-
 ### [Connecting GitHub, Linear, and Notion to Word, Excel, and PowerPoint with MCP](/blog/connect-github-notion-and-linear-to-office-via-mcp)
 
 November 13, 2026
 
 How OpenDocBot's browser-native Model Context Protocol (MCP) client lets your Office agent pull live issues, PRs, and wiki pages into Word reports, Excel trackers, and PowerPoint decks.
 
-### [Rolling Out a Shared AI Add-in to 30 Users for Free with Microsoft Entra ID SSO](/blog/deploy-office-ai-with-entra-id-sso-and-managed-config)
-
-November 12, 2026
-
-How IT administrators deploy a self-hosted OpenDocBot instance behind Microsoft Entra ID Single Sign-On and push one managed API key to the whole team.
-
-### [Your Office Harness, on your own terms](/blog/selfhosting-opendocbot)
+### [Self-Hosting OpenDocBot for Microsoft 365](/blog/selfhosting-opendocbot)
 
 November 11, 2026
 
-Why teams self-host OpenDocBot, and how one script sets everything up.
-
-### [How OpenDocBot Runs Model-Generated Office.js Code Without Exposing Your API Keys](/blog/sandboxed-office-js-code-execution-how-it-works)
-
-November 11, 2026
-
-Inside OpenDocBot's in-page SES `Compartment` and object membrane sandbox for custom Office.js and slide XML code.
+How to self-host OpenDocBot with Docker, SSO and managed configuration, including offline and air-gapped deployments.
 
 ### [OpenDocBot + Ollama: A fully private Office agent](/blog/provider-ollama)
 

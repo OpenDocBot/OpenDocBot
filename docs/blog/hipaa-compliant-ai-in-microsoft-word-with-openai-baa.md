@@ -1,15 +1,16 @@
 ---
-title: "Using AI in Microsoft Word Under a HIPAA BAA: Why Client-Side Architecture Matters"
-description: "If you already have a HIPAA Business Associate Agreement (BAA) with OpenAI, AWS, or Azure, most Word AI add-ins still break compliance by routing PHI through their own servers. Here is how a client-side add-in avoids the second-BAA trap."
+title: "Using AI in Microsoft Word Under a HIPAA BAA"
+description: "How practices with a HIPAA BAA with OpenAI, AWS or Azure can use AI in Word with client-side architecture, local OCR and clinical report review."
 pageClass: blog-post
 date: "2026-12-03"
+updated: "2026-12-28"
 sidebar: false
 outline: false
 prev: false
 next: false
 ---
 
-# Using AI in Microsoft Word Under a HIPAA BAA: Why Client-Side Architecture Matters
+# Using AI in Microsoft Word Under a HIPAA BAA
 
 By OpenDocBot · December 3, 2026
 
@@ -72,5 +73,18 @@ If your practice's security officer is reviewing OpenDocBot for your HIPAA compl
 1. **Confirm your OpenAI BAA and ZDR status:** Ensure the API key you generate in `platform.openai.com` belongs to an OpenAI organization and project covered by your executed BAA and configured for Zero Data Retention / HIPAA-eligible endpoints.
 2. **Leave response storage disabled:** When you select the **OpenAI** or **Microsoft Foundry** preset in OpenDocBot, **Settings → Advanced → Response storage** defaults to **Do not store**. Leave it on the default, and keep stateful OpenAI endpoints such as Files, Assistants, and Conversations out of your workflow.
 3. **Want frozen versions under your own change control?** While the Marketplace add-in loads static assets from `opendocbot.com/app`, any clinic or hospital IT team can [self-host OpenDocBot](/docs/selfhosting) on an internal server and pin a specific Git commit or Docker image digest.
+
+## Clinical and forensic report workflow
+
+Clinical psychologists, forensic evaluators and medical groups often need to draft 20 to 50 page reports from interviews, test scores and scanned collateral records. The same architecture applies.
+
+1. Connect a BAA-covered provider preset. Leave **Settings → Advanced → Response storage** at **Do not store** for OpenAI or Foundry. Use a local Ollama endpoint if your policy requires local inference.
+2. Attach scanned hospital summaries, school records or court filings. OpenDocBot parses them in the browser and offers **Run OCR** for image-only PDFs. Verify dates, scores and identifiers against the original scan.
+3. Put universal report rules in **Custom Instructions**. For example: never invent history or test scores; preserve quotations, percentiles and diagnostic codes; use neutral attribution language such as "the examinee reported"; keep existing Word heading styles and tables.
+4. Save repeatable procedures as Skills, such as `/collateral-chronology` for a dated table of records with page citations, or `/forensic-consistency` for checking dates, names and scores across sections.
+5. Use **Suggestion Mode** for final review. The agent can only add native Word comments anchored to exact passages, and you decide what to apply.
+6. Clear the conversation when you close the chart. Conversation history stays in memory and is not saved to disk.
+
+This is a software workflow, not clinical or legal advice. Confirm your own BAA, retention settings and professional obligations before using any AI model with patient information. For related workflows, read [AI formula generator for Excel](/blog/ai-formula-generator-for-excel) and [Local OCR for PDFs](/blog/local-ocr-for-scanned-pdfs-in-office).
 
 Need a commercial license for more than 30 users, or have specific questions about self-hosting? See [OpenDocBot for teams](/enterprise) or [install OpenDocBot from the Microsoft Marketplace](https://marketplace.microsoft.com/en-us/product/WA200012650?tab=Overview).

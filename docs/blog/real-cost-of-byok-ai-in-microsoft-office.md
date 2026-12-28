@@ -1,15 +1,16 @@
 ---
-title: "What Does AI in Word and Excel Actually Cost When You Pay Per Token?"
-description: "Detailed token arithmetic for real Microsoft Word, Excel, and PowerPoint tasks using your own OpenAI, Anthropic, Gemini, or DeepSeek API key in OpenDocBot."
+title: "What Does AI in Microsoft Office Actually Cost?"
+description: "Token arithmetic for Word, Excel and PowerPoint tasks, a Copilot comparison and prompt caching behavior across providers in OpenDocBot."
 pageClass: blog-post
 date: "2026-11-18"
+updated: "2026-12-28"
 sidebar: false
 outline: false
 prev: false
 next: false
 ---
 
-# What Does AI in Word and Excel Actually Cost When You Pay Per Token?
+# What Does AI in Microsoft Office Actually Cost?
 
 By OpenDocBot · November 18, 2026
 
@@ -64,6 +65,27 @@ Below is the approximate cost of five common Office workflows across four model 
 <div class="blog-demo">
   <HeroDemo initial="provider" :show-tabs="false" />
 </div>
+
+## How this compares with Microsoft 365 Copilot
+
+Microsoft 365 Copilot is priced per seat, typically around $30 per user per month on business plans. For a 25-person team, that is about $27,000 over three years. For a 100-person company, it is about $108,000 over three years.
+
+With OpenDocBot, the license is free up to 30 users and the commercial Team license is €5,000 per year up to 100 users. A team that consumes about $3 per user per month in API tokens would spend roughly $2,700 over three years for 25 users, or about $27,000 over three years for 100 users including the Team license. Your actual bill depends on model choice and usage.
+
+Copilot is the better fit when you need Teams meeting recaps, tenant-wide Microsoft Graph search across Exchange and SharePoint, or an existing enterprise agreement that already covers the seats. OpenDocBot fits teams that want to choose the model, keep a direct connection to their provider, avoid per-seat costs for occasional users and self-host behind their own identity provider.
+
+## Prompt caching by provider
+
+Multi-turn editing reuses the same system prompt and document prefix on every step. Caching is the main reason a long session stays affordable.
+
+| Provider | How caching works in OpenDocBot | Setting |
+|---|---|---|
+| **OpenAI, DeepSeek, OpenRouter** | Automatic prefix caching on the provider side. | None |
+| **Anthropic Claude** | Cache breakpoints on the system prompt and conversation history. | **Cache TTL:** `5m` or `1h` |
+| **Google Gemini** | Context cache created after a token threshold and deleted when the task pane closes. | **Enable Prompt Caching** and rebuild size |
+| **Amazon Bedrock** | Explicit `cachePoint` where supported, plus implicit caching on models that do it automatically. | Automatic per model |
+
+Anthropic's `5m` TTL refreshes for free while you keep working within five minutes. Choose `1h` for longer pauses, knowing cache writes cost more. Gemini caching starts once the conversation passes the rebuild threshold and is torn down on close so idle storage billing stops. Open **Settings** and use **Copy Debug Export** to inspect cached tokens and cache reads for your provider.
 
 ## 4 habits that cut your Office token bill in half
 

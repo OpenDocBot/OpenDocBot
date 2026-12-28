@@ -1,8 +1,9 @@
 ---
 title: "GPT for Word Retired on December 11, 2026: What to Use Instead"
-description: "Talarian shut down GPT for Word on December 11, 2026 to focus on Autosheet. Compare replacement add-ins for Microsoft Word, especially if you bring your own API key."
+description: "Talarian shut down GPT for Word on December 11, 2026. Compare replacements, migrate your setup and turn saved prompts into reusable Skills."
 pageClass: blog-post
 date: "2026-12-11"
+updated: "2026-12-28"
 sidebar: false
 outline: false
 prev: false
@@ -101,10 +102,37 @@ If you already have an API key from OpenAI, Anthropic, Google Gemini, DeepSeek, 
   <HeroDemo initial="word" :show-tabs="false" />
 </div>
 
+To remove the retired add-in from your ribbon, open **Home → Add-ins → More Add-ins → My Add-ins**, open the menu next to `GPT for Excel Word` and choose **Remove**.
+
+## Feature mapping
+
+| What you did in GPT for Word | How to do it in OpenDocBot |
+|---|---|
+| API keys and endpoints | **Settings → Connection → Preset**. Reuse the same OpenAI, Anthropic, Gemini, Foundry, Bedrock, DeepSeek, OpenRouter or Ollama key. |
+| Highlight text for the prompt | Select it in Word before sending. OpenDocBot captures up to 1,000 characters from the selection and prioritizes it. |
+| Full document context | Automatic. Longer documents use a heading outline and first paragraphs, then the agent reads deeper sections on demand. |
+| Custom instructions | **Settings → Behavior → Custom Instructions**. These apply on every turn. |
+| Saved prompts and recipes | **Skills**. Save them per Office app and invoke them with `/slug` or let the agent load them on demand. |
+| Preview changes before inserting | Enable **Human in the Loop** to approve or reject each change, or **Suggestion Mode** to leave native Word comments only. |
+| Track Changes compatibility | Turn on Word's **Review → Track Changes** before prompting and review the tracked revisions. |
+| Preserve formatting | OpenDocBot edits paragraphs and lists in place, keeping styles, numbering and tables. |
+
+## Turn saved prompts into Skills
+
+If you kept a prompt library for NDAs, spreadsheet cleanup or executive briefs, move those procedures into Skills instead of putting everything in Custom Instructions.
+
+1. Open the **+** menu next to the chat input and choose **Skills**.
+2. Create a skill with a short name, a description of when it should load and the instructions. Scope it to Word, Excel or PowerPoint.
+3. Invoke it with `/skill-name` or describe the task in plain language.
+4. Export the library as `opendocbot-skills.zip` to share it with colleagues.
+
+Useful starting points from former GPT for Word workflows include `/nda-triage` for reviewing NDAs in Suggestion Mode, `/clean-export` for normalizing CSV exports in Excel, and `/exec-brief` for turning a long draft into a short decision brief. Keep detailed procedures in Skills and short universal rules in Custom Instructions. The [Skills documentation](/docs/skills) covers frontmatter and limits.
+
+While **Settings** is open, the file-cog icon exports an encrypted configuration you can import on another device. For a team, self-host with SSO and managed configuration instead of sharing keys manually.
+
 ## Next steps
 
-- Read the step-by-step [GPT for Word to OpenDocBot migration guide](/blog/migrating-from-gpt-for-word-to-opendocbot) for a complete feature mapping.
 - Check the [Quickstart documentation](/docs/quickstart) to set up your first provider.
-- Need to deploy one shared API key to your whole team without users seeing the key? See [Self-hosting with SSO and Managed Configuration](/blog/selfhosting-opendocbot).
+- Need to deploy one shared API key to your whole team without users seeing the key? See [Self-Hosting OpenDocBot for Microsoft 365](/blog/selfhosting-opendocbot).
 
 [**Install OpenDocBot from the Microsoft Marketplace**](https://marketplace.microsoft.com/en-us/product/WA200012650?tab=Overview)

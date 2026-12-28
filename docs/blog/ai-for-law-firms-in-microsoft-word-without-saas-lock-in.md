@@ -1,15 +1,16 @@
 ---
-title: "AI in Microsoft Word for Law Firms: Contract Review and Redlining Without a $300/Seat Legal SaaS"
-description: "How solo attorneys, boutique law firms, and in-house legal teams use Claude and GPT inside Microsoft Word for contract review and redlining using their own API keys."
+title: "AI in Word for Law Firms: Contract Review Without SaaS"
+description: "How law firms use OpenDocBot in Microsoft Word for contract review, Suggestion Mode comments and redlining with their own API keys."
 pageClass: blog-post
 date: "2026-11-29"
+updated: "2026-12-28"
 sidebar: false
 outline: false
 prev: false
 next: false
 ---
 
-# AI in Microsoft Word for Law Firms: Contract Review and Redlining Without a $300/Seat Legal SaaS
+# AI in Word for Law Firms: Contract Review Without SaaS
 
 By OpenDocBot · November 29, 2026
 
@@ -47,6 +48,27 @@ Lawyers do not review every document the same way. Sometimes you want margin not
   Flip on **Suggestion Mode** in the OpenDocBot toolbar. Every document-editing action is disabled. Ask the agent: *"Review this Master Services Agreement from the Customer's perspective. Flag any uncapped indemnities, auto-renewal traps, unilateral amendment rights, or missing IP infringement carve-outs."* OpenDocBot attaches native Word comments anchored to the exact clause in the margin, with suggested fallback language inside each comment.
 - **Workflow B: Redlined Edits (`Track Changes` + `Human in the Loop`)**
   Switch on Word's native **Track Changes** (`Review → Track Changes`), turn off Suggestion Mode, and enable **Human in the Loop**. Ask OpenDocBot to revise Section 8 (Limitation of Liability) to cap direct damages at 12 months of fees. OpenDocBot shows you an approval card with the exact replacement text; when you click **Approve**, Word records the edit as a standard tracked change ready to send back to opposing counsel.
+
+## Suggestion Mode contract review walkthrough
+
+Use this walkthrough when you receive a vendor master services agreement, order form or lease on the other party's paper.
+
+1. Open the `.docx` in Microsoft Word and enable **Suggestion Mode** from the OpenDocBot toolbar.
+2. Attach the signed term sheet or prior agreement if the contract should match it.
+3. Give the agent a clear perspective and checklist. For example:
+
+```text
+We are the Customer. Review this agreement and add a margin comment on every clause that:
+1. Sets payment terms shorter than Net 30 or has a dispute window under 15 days.
+2. Makes liability one-sided or excludes confidentiality and IP indemnity from the cap.
+3. Lets the vendor use Customer Data to train AI models.
+4. Creates an auto-renewal window longer than 30 days.
+For each issue, state the risk in one sentence and propose exact replacement wording.
+```
+
+4. Review the native Word comments in the margin. If a comment is too aggressive or should be removed, ask the agent to revise or remove it. OpenDocBot tracks comments it created in the current session and never removes comments written by you or a colleague.
+
+Suggestion Mode is an architectural lock. Every editing action is removed and blocked, and a comment must match a unique passage exactly before it is attached. The agent cannot silently change the body text. The same read-only mode is available in Excel, where it attaches native comments to single cells.
 
 ## Turning your firm's playbooks into reusable `SKILL.md` files
 
